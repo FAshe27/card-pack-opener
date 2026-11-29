@@ -122,5 +122,6 @@ CardSets.manifest = [
   'instruments.js',
   'constellations.js',
   'mtg.js',
-  'mtg-additions.js'
+  'mtg-additions.js',
+   'n64.js'
 ];
