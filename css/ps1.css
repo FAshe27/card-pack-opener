@@ -1,0 +1,128 @@
+/* pack skin "ps1": PLACEHOLDER pure-CSS skin — original PlayStation
+   charcoal with the four shape-button colours as accents (class
+   pack-skin-ps1). A stand-in until Franklin's own baked pack art
+   replaces it; it touches nothing shared — this file is scoped to
+   the ps1 set.
+   The set's cards are full-bleed jewel-case covers: section 2 hides
+   all site-printed face chrome so the cover scan IS the card,
+   section 3 gives the art its jewel-case sheen, section 4 sets the
+   card's square shape, and section 5 sets the reveal grid for this
+   set (2-across on phones, 3-across on wider screens). */
+
+/* ---------- 1. Pack skin ---------- */
+.pack-skin-ps1 .pack-top {
+  background:
+    linear-gradient(115deg, transparent 30%, rgba(0,112,209,.20) 46%, rgba(0,112,209,.12) 58%, transparent 74%),
+    radial-gradient(ellipse 120px 26px at 28% 20%, rgba(255,255,255,.14), transparent 70%),
+    radial-gradient(rgba(230,0,18,.5) 1px, transparent 1.5px),
+    radial-gradient(rgba(0,165,80,.5) 1px, transparent 1.5px),
+    radial-gradient(rgba(46,109,180,.55) 1px, transparent 1.5px),
+    radial-gradient(rgba(229,107,177,.5) 1px, transparent 1.5px),
+    linear-gradient(180deg, #3a3a40 0%, #26262b 60%, #17171a 100%);
+  background-size: 100% 100%, 100% 100%, 53px 53px, 67px 67px, 79px 79px, 97px 97px, 100% 100%;
+  background-position: 0 0, 0 0, 4px 2px, 19px 11px, 31px 23px, 7px 41px, 0 0;
+}
+.pack-skin-ps1 .pack-body {
+  background:
+    radial-gradient(ellipse 80% 26% at 50% 112%, rgba(0,112,209,.28), transparent 70%),
+    radial-gradient(ellipse 42% 14% at 50% 116%, rgba(255,255,255,.08), transparent 70%),
+    radial-gradient(ellipse 90% 30% at 50% -10%, rgba(0,112,209,.10), transparent 70%),
+    radial-gradient(rgba(255,255,255,.35) 1px, transparent 1.5px),
+    linear-gradient(180deg, #2e2e34 0%, #1d1d21 55%, #121215 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 59px 59px, 100% 100%;
+  background-position: 0 0, 0 0, 0 0, 11px 23px, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
+}
+.pack-skin-ps1 .pack-body::before {
+  background: radial-gradient(ellipse 85% 36% at 50% -8%, rgba(0,112,209,.14), transparent 70%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 62%); mask-image: linear-gradient(180deg, #000 0%, transparent 62%);
+}
+.pack-skin-ps1 .crimp { background: repeating-linear-gradient(100deg, rgba(0,0,0,.55) 0 4px, rgba(0,112,209,.55) 4px 6px, rgba(255,255,255,.25) 6px 9px); }
+.pack-skin-ps1 .crimp.bottom { background: repeating-linear-gradient(100deg, rgba(0,0,0,.66) 0 4px, rgba(0,70,140,.5) 4px 6px, rgba(255,255,255,.12) 6px 9px); }
+.pack-skin-ps1 .pack-top::after { border-bottom-color: rgba(120,190,255,.65); }
+.pack-skin-ps1 .pack-code { color: #ffffff; opacity: .95; text-shadow: 0 1px 0 rgba(0,0,0,.5), 0 0 12px rgba(0,112,209,.8); }
+.pack-skin-ps1 .pack-emblem { background:
+  radial-gradient(circle at 35% 30%, rgba(0,112,209,.40), rgba(10,10,12,.94) 72%);
+  border-color: rgba(120,190,255,.9); box-shadow: 0 0 26px rgba(0,112,209,.5), inset 0 0 18px rgba(0,112,209,.25); text-shadow: 0 0 16px rgba(255,255,255,.9); }
+.pack-skin-ps1 .pack-name { color: #ffffff; text-shadow: 0 0 14px rgba(0,112,209,.8), 0 2px 8px rgba(0,0,0,.6); }
+.pack-skin-ps1 .pack-sub { color: #d7d7de; }
+
+/* ---------- 2. Full-bleed fronts (the cover scan IS the card) ----------
+   Same pattern as Pokémon / MTG / N64: the site's printed chrome
+   (name row, subtitle/rarity row, details box, footer) is hidden for
+   this set only — name/subtitle/details/rarity still live in the set
+   data and show in the collection and card modal. The art fills the
+   whole inner panel; what remains of the stock face is the rarity
+   frame itself: .front's padding, painted by the stock rarity
+   backgrounds (var(--rc) gradients — slate Common, green Uncommon,
+   blue Rare, purple Epic, gold Legendary, rainbow conic Chase). The
+   frame lives on .front, which is backface-hidden while the card is
+   face-down, so there is NO pre-flip rarity tell. Holo / variant
+   overlays are .front/.card pseudo-elements and keep working over
+   the scan. */
+.card[data-set="ps1"] .front { padding: 2.2cqw; }
+.card[data-set="ps1"].r-chase .front { padding: 3.3cqw; }
+.card[data-set="ps1"] .cf {
+  padding: 0; gap: 0; background: #000; border-radius: 2.6cqw; overflow: hidden;
+}
+.card[data-set="ps1"] .cf-top,
+.card[data-set="ps1"] .cf-type,
+.card[data-set="ps1"] .cf-details,
+.card[data-set="ps1"] .cf-foot { display: none; }
+.card[data-set="ps1"] .cf-art {
+  flex: 1 1 auto; aspect-ratio: auto; border: 0; border-radius: 0; background: #000;
+}
+.card[data-set="ps1"] .cf-art img { object-fit: cover; }
+
+/* ---------- 3. Jewel-case treatment ----------
+   The scan is the paper insert; this overlay is the plastic case in
+   front of it: a diagonal gloss sweep, a fainter second reflection,
+   the case's inner edge shadow, and the hinge ridges down the left
+   side over the spine strip. Pure paint on .cf-art::after — no
+   layout, no animation — so flips and holo overlays are untouched. */
+.card[data-set="ps1"] .cf-art { position: relative; }
+.card[data-set="ps1"] .cf-art::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.10) 0 2px, rgba(0,0,0,.16) 2px 4px, transparent 4px 9px),
+    linear-gradient(115deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.03) 26%, transparent 42%),
+    linear-gradient(245deg, rgba(255,255,255,.07) 0%, transparent 34%);
+  background-size: 3.2% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.20),
+    inset 0 0 22px rgba(0,0,0,.38),
+    inset 2px 0 6px rgba(0,0,0,.35);
+}
+
+/* ---------- 4. Square shape ----------
+   A jewel-case front is square, so the card itself is square (1:1)
+   instead of the stock portrait. Like the other shaped sets
+   (calendar / periodic / n64), the card keeps the grid slot's width
+   and centres vertically in surfaces built for portrait cards.
+   Outer radius = ring (2.2%) + inner panel (2.6%); Chase's thicker
+   ring (3.3cqw) makes it (3.3 + 2.6)%. */
+.card[data-set="ps1"],
+.reveal-grid .card[data-set="ps1"],
+.trade-face .card[data-set="ps1"],
+.trade-card .card[data-set="ps1"],
+.pb-pin .bounty-want .card[data-set="ps1"] {
+  aspect-ratio: 1 / 1; align-self: center; border-radius: 4.8%;
+}
+.card[data-set="ps1"].r-chase,
+.reveal-grid .card[data-set="ps1"].r-chase,
+.trade-face .card[data-set="ps1"].r-chase,
+.trade-card .card[data-set="ps1"].r-chase,
+.pb-pin .bounty-want .card[data-set="ps1"].r-chase { border-radius: 5.9%; }
+.pb-pin .bounty-want .card[data-set="ps1"] .cf { border-radius: 2.6cqw; }
+
+/* ---------- 5. Reveal grid for this set ----------
+   A 6-card pack of square covers: 2-across on phones (the stock
+   3-across phone rule would shrink a cover to ~110px wide and turn
+   its text to mush), 3-across from 700px up (3+3, like the N64
+   pack's custom layout). The reveal grid is a flex wrap, so the
+   per-card width is what sets the columns. */
+.reveal-grid .card[data-set="ps1"] { width: calc(50% - 8px); }
+@media (min-width: 700px) {
+  .reveal-grid .card[data-set="ps1"] { width: calc(33.333% - 11px); }
+}
