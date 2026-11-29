@@ -123,5 +123,6 @@ CardSets.manifest = [
   'constellations.js',
   'mtg.js',
   'mtg-additions.js',
-   'n64.js'
+   'n64.js',
+   'ps1.js'
 ];

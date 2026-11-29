@@ -82,7 +82,8 @@ window.CardSets.bootIndex = {
   "instruments",
   "constellations",
   "mtg",
-  "n64"
+  "n64",
+  "ps1"
  ],
  "sets": {
   "birdwatching": {
@@ -1232,6 +1233,20 @@ window.CardSets.bootIndex = {
    "primary": "#e60012",
    "secondary": "#3c3c3c",
    "total": 296
+  },
+  "ps1": {
+   "files": [
+    "ps1.js"
+   ],
+   "name": "PlayStation 1",
+   "code": "PS1",
+   "emblem": "💿",
+   "packName": "PlayStation 1 Pack",
+   "skin": "ps1",
+   "css": "ps1",
+   "primary": "#0070d1",
+   "secondary": "#3c3c3c",
+   "total": 500
   }
  }
 };
