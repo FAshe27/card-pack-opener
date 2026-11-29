@@ -1253,10 +1253,10 @@ window.CardSets.bootIndex = {
    "files": [
     "gamecube.js"
    ],
-   "name": "GameCube",
+   "name": "Nintendo GameCube",
    "code": "GCN",
    "emblem": "🎮",
-   "packName": "GameCube Pack",
+   "packName": "Nintendo GameCube Pack",
    "skin": "gamecube",
    "css": "gamecube",
    "primary": "#5f4bb6",
