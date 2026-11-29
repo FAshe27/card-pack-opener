@@ -83,7 +83,8 @@ window.CardSets.bootIndex = {
   "constellations",
   "mtg",
   "n64",
-  "ps1"
+  "ps1",
+  "gamecube"
  ],
  "sets": {
   "birdwatching": {
@@ -1245,6 +1246,20 @@ window.CardSets.bootIndex = {
    "skin": "ps1",
    "css": "ps1",
    "primary": "#0070d1",
+   "secondary": "#3c3c3c",
+   "total": 500
+  },
+  "gamecube": {
+   "files": [
+    "gamecube.js"
+   ],
+   "name": "GameCube",
+   "code": "GCN",
+   "emblem": "🎮",
+   "packName": "GameCube Pack",
+   "skin": "gamecube",
+   "css": "gamecube",
+   "primary": "#5f4bb6",
    "secondary": "#3c3c3c",
    "total": 500
   }
