@@ -81,7 +81,8 @@ window.CardSets.bootIndex = {
   "mushrooms",
   "instruments",
   "constellations",
-  "mtg"
+  "mtg",
+  "n64"
  ],
  "sets": {
   "birdwatching": {
@@ -1217,6 +1218,20 @@ window.CardSets.bootIndex = {
    "primary": "#d8b25a",
    "secondary": "#8a6a2a",
    "total": 420
+  },
+  "n64": {
+   "files": [
+    "n64.js"
+   ],
+   "name": "Nintendo 64",
+   "code": "N64",
+   "emblem": "🎮",
+   "packName": "Nintendo 64 Pack",
+   "skin": "n64",
+   "css": "n64",
+   "primary": "#e60012",
+   "secondary": "#3c3c3c",
+   "total": 296
   }
  }
 };
