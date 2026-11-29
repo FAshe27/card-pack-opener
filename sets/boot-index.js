@@ -84,7 +84,8 @@ window.CardSets.bootIndex = {
   "mtg",
   "n64",
   "ps1",
-  "gamecube"
+  "gamecube",
+  "snes"
  ],
  "sets": {
   "birdwatching": {
@@ -1260,6 +1261,20 @@ window.CardSets.bootIndex = {
    "skin": "gamecube",
    "css": "gamecube",
    "primary": "#5f4bb6",
+   "secondary": "#3c3c3c",
+   "total": 500
+  },
+  "snes": {
+   "files": [
+    "snes.js"
+   ],
+   "name": "Super Nintendo",
+   "code": "SNES",
+   "emblem": "🎮",
+   "packName": "Super Nintendo Pack",
+   "skin": "snes",
+   "css": "snes",
+   "primary": "#7158a8",
    "secondary": "#3c3c3c",
    "total": 500
   }
