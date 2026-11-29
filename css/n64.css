@@ -103,3 +103,24 @@
 @media (min-width: 700px) {
   .reveal-grid .card[data-set="n64"] { width: calc(33.333% - 11px); }
 }
+
+/* ---------- 4. Card back (landscape fit) ----------
+   The stock back sizes the diamond emblem at 46cqw of card WIDTH; rotated
+   45deg its bounding box runs ~65cqw tall, which overflows a 10:7
+   landscape card (70cqw tall) once the name is stacked under it — the
+   emblem rode up and the name pinned to the bottom edge. Shrink the
+   emblem and tighten the stack so the composition centers in the panel. */
+.card[data-set="n64"] .cb { gap: 3cqw; }
+.card[data-set="n64"] .cb-emblem { width: 25cqw; border-radius: 4.5cqw; border-width: 1cqw; }
+.card[data-set="n64"] .cb-emblem span { font-size: 5.2cqw; }
+.card[data-set="n64"] .cb-name { font-size: 5cqw; }
+
+/* ---------- 5. Landscape pack ----------
+   The pack takes the card's own 10:7 landscape shape instead of the
+   stock 5/8 portrait: everything inside the pack is percentage-based,
+   so the skin stretches cleanly. Emblem shrinks to fit the squatter
+   body; minis keep their 120px width but go landscape too. */
+.pack.pack-skin-n64 { aspect-ratio: 10/7; }
+.pack.pack-skin-n64:not(.mini) { --pw: 250px; }
+.pack-skin-n64 .pack-emblem { width: 34%; font-size: calc(var(--pw) * .15); }
+.pack-skin-n64 .pack-body { padding: 6% 8% 9%; }
