@@ -125,5 +125,6 @@ CardSets.manifest = [
   'mtg-additions.js',
    'n64.js',
    'ps1.js',
-   'gamecube.js'
+   'gamecube.js',
+   'snes.js'
 ];
