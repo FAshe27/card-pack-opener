@@ -116,11 +116,14 @@
 .card[data-set="n64"] .cb-name { font-size: 5cqw; }
 
 /* ---------- 5. Landscape pack ----------
-   The pack takes the card's own 10:7 landscape shape instead of the
-   stock 5/8 portrait: everything inside the pack is percentage-based,
-   so the skin stretches cleanly. Emblem shrinks to fit the squatter
-   body; minis keep their 120px width but go landscape too. */
-.pack.pack-skin-n64 { aspect-ratio: 10/7; }
+   The pack takes a landscape shape one unit taller than the card it
+   holds — 10/8 around a 10/7 card — mirroring the stock portrait pack
+   (5/8 around a 5/7 card): the extra height is the crimped edges, so
+   a full card fits inside. Everything inside the pack is
+   percentage-based, so the skin stretches cleanly. Emblem shrinks to
+   fit the squatter body; minis keep their 120px width but go
+   landscape too. */
+.pack.pack-skin-n64 { aspect-ratio: 10/8; }
 .pack.pack-skin-n64:not(.mini) { --pw: 250px; }
 .pack-skin-n64 .pack-emblem { width: 34%; font-size: calc(var(--pw) * .15); }
 .pack-skin-n64 .pack-body { padding: 6% 8% 9%; }
