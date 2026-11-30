@@ -87,16 +87,19 @@
    stacked emoji / title / subtitle runs ~100cqw tall, so inside a 1:1
    disc the top and bottom lines clip against the circle (Franklin,
    2026-11-30: "Ka-ching!" lost its g). Shrink the stack for quarters
-   slips only — every other set's slips are untouched. */
+   slips only — every other set's slips are untouched. (Second nudge
+   the same day: a Spin Ticket still clipped "Jackpot!" at the disc's
+   bottom edge, so the stack shrank a touch more and the vertical
+   padding grew to pull the end lines inside the chord.) */
 .card[data-set="quarters"].ticket-card .ticket-face,
 .card[data-set="quarters"].token-card .token-face,
-.card[data-set="quarters"].credit-card .credit-face { font-size: 25cqw; gap: 4cqw; padding: 12cqw; }
+.card[data-set="quarters"].credit-card .credit-face { font-size: 22cqw; gap: 3cqw; padding: 15cqw 10cqw; }
 .card[data-set="quarters"].ticket-card .ticket-face b,
 .card[data-set="quarters"].token-card .token-face b,
-.card[data-set="quarters"].credit-card .credit-face b { font-size: 9.2cqw; }
+.card[data-set="quarters"].credit-card .credit-face b { font-size: 8.8cqw; }
 .card[data-set="quarters"].ticket-card .ticket-face span,
 .card[data-set="quarters"].token-card .token-face span,
-.card[data-set="quarters"].credit-card .credit-face span { font-size: 8.6cqw; }
+.card[data-set="quarters"].credit-card .credit-face span { font-size: 8.2cqw; }
 
 /* ---------- 5. Reveal grid for this set ----------
    A pouch holds 4 coins: 2-across on phones, 4-across (one row) from
