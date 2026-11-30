@@ -127,5 +127,6 @@ CardSets.manifest = [
    'ps1.js',
    'gamecube.js',
    'snes.js',
-   'xbox360.js'
+   'xbox360.js',
+   'xbox.js'
 ];
