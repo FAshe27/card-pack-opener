@@ -85,7 +85,8 @@ window.CardSets.bootIndex = {
   "n64",
   "ps1",
   "gamecube",
-  "snes"
+  "snes",
+  "xbox360"
  ],
  "sets": {
   "birdwatching": {
@@ -1275,6 +1276,20 @@ window.CardSets.bootIndex = {
    "skin": "snes",
    "css": "snes",
    "primary": "#7158a8",
+   "secondary": "#3c3c3c",
+   "total": 500
+  },
+  "xbox360": {
+   "files": [
+    "xbox360.js"
+   ],
+   "name": "Xbox 360",
+   "code": "X360",
+   "emblem": "🎮",
+   "packName": "Xbox 360 Pack",
+   "skin": "xbox360",
+   "css": "xbox360",
+   "primary": "#107C10",
    "secondary": "#3c3c3c",
    "total": 500
   }
