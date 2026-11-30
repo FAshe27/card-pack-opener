@@ -7,7 +7,7 @@
   var isCloud = C.isCloud, rarityOf = C.rarityOf;
   var bigPullTried = {};
 
-  /* Cards-pulled milestones for the modal behind the All players box.
+  /* Cards-pulled milestones for the modal behind the Cards pulled tile.
      Puller + date per the Stats counter (slots dealt, Stuffed bonus
      cards included). 1,000,000 stays wwalt — the announced puller —
      per Franklin's ruling 2026-11-30. Future millions fill in as hit. */
@@ -43,7 +43,8 @@
       '.ms-when{color:var(--muted);font-size:.9em;white-space:nowrap}' +
       '.ms-row.future{opacity:.45}' +
       '.ms-row.future .ms-who{font-weight:400}' +
-      '.ms-hint{margin-top:12px;text-align:center;color:var(--muted);font-size:.88em}';
+      '.ms-tile{cursor:pointer}' +
+      '.ms-tile:hover{border-color:var(--accent,#7aa2ff)}';
     document.head.appendChild(st);
   }
 
@@ -66,17 +67,11 @@
       });
   }
 
-  function wirePanel(gp) {
-    if (!gp || gp.dataset.msWired) return;
-    gp.dataset.msWired = '1';
-    gp.style.cursor = 'pointer';
-    gp.title = 'See cards pulled milestones';
-    gp.addEventListener('click', openMilestones);
-    var hint = document.createElement('div');
-    hint.className = 'ms-hint';
-    hint.textContent = '🏆 Tap to see pull milestones';
-    gp.appendChild(hint);
+  function wireTile() {
+    var t = $('#msTile');
+    if (!t) return;
     ensureMsStyles();
+    t.addEventListener('click', openMilestones);
   }
 
   function hide() {
@@ -88,14 +83,17 @@
     var gp = $('#globalStatsPanel');
     if (!isCloud() || !gp) { hide(); return; }
     gp.style.display = '';
-    wirePanel(gp);
     try {
       var g = await CPS.cloud.call('global_pull_stats', {});
       if (S.view !== 'stats') return;
       var br = g.by_rarity || {};
       $('#globalTiles').innerHTML = [['Cards pulled', g.pulled], ['Cards turned in', g.turned_in || 0], ['Holo pulls', g.holos], ['Sets Completed', g.sets_completed || 0]].map(function (t) {
+        if (t[0] === 'Cards pulled') {
+          return '<div class="tile ms-tile" id="msTile" title="See pull milestones"><span>Cards pulled 🏆</span><b>' + U.fmt(t[1]) + '</b></div>';
+        }
         return '<div class="tile"><span>' + t[0] + '</span><b>' + U.fmt(t[1]) + '</b></div>';
       }).join('');
+      wireTile();
       var gnum = g.numbered || 0;
       var gmax = Math.max.apply(null, R.RARITIES.map(function (r) { return br[r.key] || 0; }).concat([gnum, 1]));
       $('#globalBars').innerHTML = R.RARITIES.map(function (r) {
