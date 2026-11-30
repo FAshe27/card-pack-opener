@@ -1,0 +1,117 @@
+/* US State Quarters set (class pack-skin-quarters, data-set="quarters").
+   The cards are ROUND — real US Mint quarter scans filling a circular face —
+   and the "pack" is a leather coin pouch. Everything else is stock PackRipper:
+   the rarity frame is the standard .front padding ring painted with the rarity
+   gradient, holo/variant overlays are the stock pseudo-elements, and the pack
+   keeps the STANDARD pack box (.pack, 5/8 aspect, var(--pw) wide) — the pouch
+   artwork is contained INSIDE that box with transparent padding, so the Shop
+   booth and every other pack surface render this set at exactly the same
+   footprint as every other pack. Scoped to this set only, following the
+   PS1 (square) / N64 (landscape) shaped-set precedent. */
+
+/* ---------- 1. Round shape ----------
+   A quarter is a disc, so the card itself is a disc (1:1, radius 50%
+   everywhere — % resolves against the card's own box, per the house rule;
+   never cqw on the card element itself). The card keeps the grid slot's
+   width and centres vertically in surfaces built for portrait cards. */
+.card[data-set="quarters"],
+.reveal-grid .card[data-set="quarters"],
+.trade-face .card[data-set="quarters"],
+.trade-card .card[data-set="quarters"],
+.pb-pin .bounty-want .card[data-set="quarters"] {
+  aspect-ratio: 1 / 1; align-self: center; border-radius: 50%;
+}
+.card[data-set="quarters"] .front,
+.card[data-set="quarters"] .back { border-radius: 50%; }
+
+/* ---------- 2. Full-bleed coin faces (the scan IS the card) ----------
+   Same pattern as PS1 / Pokémon / MTG: site-printed chrome (name row,
+   subtitle/rarity row, details box, footer) is hidden for this set only —
+   name/subtitle/details/rarity live in the set data and show in the
+   collection and card modal. What remains is the rarity frame: .front's
+   padding, painted by the stock rarity backgrounds (var(--rc) gradients —
+   slate Common, green Uncommon, blue Rare, purple Epic, gold Legendary,
+   rainbow conic Chase). The frame lives on .front, which is backface-
+   hidden while the coin is face-down, so there is NO pre-flip rarity
+   tell. Holo / variant overlays keep working over the scan. */
+.card[data-set="quarters"] .front { padding: 2.4%; }
+.card[data-set="quarters"].r-chase .front { padding: 3.6%; }
+.card[data-set="quarters"] .cf {
+  padding: 0; gap: 0; background: #101010; border-radius: 50%; overflow: hidden;
+}
+.card[data-set="quarters"] .cf-top,
+.card[data-set="quarters"] .cf-type,
+.card[data-set="quarters"] .cf-details,
+.card[data-set="quarters"] .cf-foot { display: none; }
+.card[data-set="quarters"] .cf-art {
+  flex: 1 1 auto; aspect-ratio: auto; border: 0; border-radius: 50%; background: #101010;
+}
+.card[data-set="quarters"] .cf-art img { object-fit: cover; border-radius: 50%; }
+
+/* ---------- 3. Minted-metal treatment ----------
+   A faint radial sheen over the scan so the disc reads as struck metal
+   under light. Pure paint on .cf-art::after — no layout, no animation —
+   so flips and holo overlays are untouched. (Paint-only pre-flip hiding
+   rule respected: nothing here animates the card itself.) */
+.card[data-set="quarters"] .cf-art { position: relative; }
+.card[data-set="quarters"] .cf-art::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.02) 30%, transparent 46%),
+    radial-gradient(circle at 50% 50%, transparent 62%, rgba(0,0,0,.20) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), inset 0 0 18px rgba(0,0,0,.30);
+}
+
+/* ---------- 4. Card back: the Washington obverse ----------
+   Every state quarter shares the same heads side, so the set's card back
+   IS the real obverse scan, edge to edge in the disc. */
+.card[data-set="quarters"] .cb {
+  border-radius: 50%;
+  background: #101010 url('../assets/sets/quarters/images/obverse.webp') center / cover no-repeat;
+}
+
+/* NO PRE-FLIP TELLS: no rarity glow while a coin sits face-down in the
+   reveal (box-shadow only, so deal/flip animations are untouched). */
+.card.flippable:not(.flipped)[data-set="quarters"] { box-shadow: none !important; }
+
+/* ---------- 5. Reveal grid for this set ----------
+   A pouch holds 4 coins: 2-across on phones, 4-across (one row) from
+   700px up. The reveal grid is a flex wrap, so per-card width sets the
+   columns. */
+.reveal-grid .card[data-set="quarters"] { width: calc(50% - 8px); }
+@media (min-width: 700px) {
+  .reveal-grid .card[data-set="quarters"] { width: calc(25% - 12px); }
+}
+
+/* ---------- 6. Pack skin "quarters": the leather pouch ----------
+   The pack box is NOT touched — no width, aspect, or margin overrides —
+   so this pack occupies exactly the standard 5/8 pack footprint in the
+   Open Packs view and the Shop booth. Inside the box: a dark walnut
+   backdrop (the "counter" the pouch sits on) and the pouch photograph
+   itself (Franklin's photo, maker's stamp removed, transparent
+   background) contained within the body with padding on every side —
+   background-size: contain behaviour, silhouette never overflows the
+   frame. The site-printed name sits under the pouch like a label. */
+.pack-skin-quarters .pack-top {
+  background: linear-gradient(180deg, #6e4525 0%, #54341a 60%, #3c2410 100%);
+}
+.pack-skin-quarters .pack-top::after { border-bottom-color: rgba(255,225,180,.55); }
+.pack-skin-quarters .pack-body {
+  background:
+    url('../assets/sets/quarters/pouch.webp') center 16% / auto 68% no-repeat,
+    radial-gradient(ellipse 85% 30% at 50% -8%, rgba(255,205,140,.16), transparent 70%),
+    radial-gradient(ellipse 80% 26% at 50% 112%, rgba(0,0,0,.5), transparent 70%),
+    linear-gradient(180deg, #2e1c0d 0%, #201305 55%, #140b02 100%);
+  justify-content: flex-end;
+}
+.pack-skin-quarters .pack-body::before {
+  background: radial-gradient(ellipse 85% 36% at 50% -8%, rgba(255,205,140,.10), transparent 62%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 62%); mask-image: linear-gradient(180deg, #000 0%, transparent 62%);
+}
+.pack-skin-quarters .crimp { background: repeating-linear-gradient(100deg, rgba(0,0,0,.5) 0 4px, rgba(190,140,85,.5) 4px 6px, rgba(255,235,200,.22) 6px 9px); }
+.pack-skin-quarters .crimp.bottom { background: repeating-linear-gradient(100deg, rgba(0,0,0,.6) 0 4px, rgba(140,95,50,.45) 4px 6px, rgba(255,235,200,.12) 6px 9px); }
+/* The pouch photo replaces the printed emblem medallion. */
+.pack-skin-quarters .pack-emblem { display: none; }
+.pack-skin-quarters .pack-code { color: #ffe9c4; opacity: .95; text-shadow: 0 1px 0 rgba(0,0,0,.6), 0 0 12px rgba(255,190,110,.55); }
+.pack-skin-quarters .pack-name { color: #ffe9c4; text-shadow: 0 0 14px rgba(255,190,110,.5), 0 2px 8px rgba(0,0,0,.75); }
+.pack-skin-quarters .pack-sub { color: #d9b98c; }

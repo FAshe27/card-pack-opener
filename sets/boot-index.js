@@ -87,7 +87,8 @@ window.CardSets.bootIndex = {
   "gamecube",
   "snes",
   "xbox360",
-  "xbox"
+  "xbox",
+  "quarters"
  ],
  "sets": {
   "birdwatching": {
@@ -1307,6 +1308,20 @@ window.CardSets.bootIndex = {
    "primary": "#107C10",
    "secondary": "#3c3c3c",
    "total": 500
+  },
+  "quarters": {
+   "files": [
+    "quarters.js"
+   ],
+   "name": "US State Quarters",
+   "code": "QTR",
+   "emblem": "🪙",
+   "packName": "US Quarters",
+   "skin": "quarters",
+   "css": "quarters",
+   "primary": "#7a4a21",
+   "secondary": "#2e1c0d",
+   "total": 56
   }
  }
 };
