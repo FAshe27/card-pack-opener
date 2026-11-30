@@ -33,6 +33,15 @@
 .card[data-set="quarters"] .front,
 .card[data-set="quarters"] .back { border-radius: 50%; }
 
+/* ---------- 1b. Corner badges hug the rim ----------
+   Collection badges (.coll-badges) pin to the card box's top-right
+   corner — empty space beside a round coin, so the turned-in check
+   floated off the quarter entirely. For quarters, pull the badge row
+   down and left so it straddles the coin's rim on the 45° diagonal,
+   half on / half off the border like badges on other cards (Franklin,
+   2026-11-30). */
+.coll-card:has(> .card[data-set="quarters"]) .coll-badges { top: 5%; right: 1%; }
+
 /* ---------- 2. Full-bleed coin faces (the scan IS the card) ----------
    Same pattern as PS1 / Pokémon / MTG: site-printed chrome (name row,
    subtitle/rarity row, details box, footer) is hidden for this set only —
