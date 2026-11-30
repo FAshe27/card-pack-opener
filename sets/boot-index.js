@@ -88,7 +88,8 @@ window.CardSets.bootIndex = {
   "snes",
   "xbox360",
   "xbox",
-  "quarters"
+  "quarters",
+  "farmers-market"
  ],
  "sets": {
   "birdwatching": {
@@ -1322,6 +1323,20 @@ window.CardSets.bootIndex = {
    "primary": "#7a4a21",
    "secondary": "#2e1c0d",
    "total": 56
+  },
+  "farmers-market": {
+   "files": [
+    "farmers-market.js"
+   ],
+   "name": "Farmer's Market",
+   "code": "FARM",
+   "emblem": "🧺",
+   "packName": "Farmer's Market Pack",
+   "skin": "farmers-market",
+   "css": "farmers-market",
+   "primary": "#2f6b2f",
+   "secondary": "#f2c14e",
+   "total": 216
   }
  }
 };
