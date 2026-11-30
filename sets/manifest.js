@@ -129,5 +129,6 @@ CardSets.manifest = [
    'snes.js',
    'xbox360.js',
    'xbox.js',
-   'quarters.js'
+   'quarters.js',
+   'farmers-market.js'
 ];
