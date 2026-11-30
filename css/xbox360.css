@@ -1,0 +1,74 @@
+/* pack skin "xbox360": PLACEHOLDER pure-CSS skin — Xbox 360 green with
+   white/silver accents (class pack-skin-xbox360). A stand-in until
+   Franklin's own baked pack art replaces it; it touches nothing shared —
+   this file is scoped to the xbox360 set.
+   The set's cards are full-bleed portrait box fronts in the stock card
+   shape, so unlike the landscape (n64) and square (ps1) sets there are
+   NO geometry overrides here: section 2 hides all site-printed face
+   chrome so the box scan IS the card, and that's all the set needs.
+   STAGED: this sheet is not loaded by the live site (no boot-index
+   entry), so none of these rules affect the game yet. */
+
+/* ---------- 1. Pack skin ---------- */
+.pack-skin-xbox360 .pack-top {
+  background:
+    linear-gradient(115deg, transparent 30%, rgba(82,184,82,.22) 46%, rgba(82,184,82,.14) 58%, transparent 74%),
+    radial-gradient(ellipse 120px 26px at 28% 20%, rgba(255,255,255,.14), transparent 70%),
+    radial-gradient(rgba(255,255,255,.55) 1px, transparent 1.5px),
+    radial-gradient(rgba(82,184,82,.5) 1px, transparent 1.5px),
+    linear-gradient(180deg, #1a5c1a 0%, #0f3d0f 60%, #081f08 100%);
+  background-size: 100% 100%, 100% 100%, 53px 53px, 71px 71px, 100% 100%;
+  background-position: 0 0, 0 0, 4px 2px, 19px 11px, 0 0;
+}
+.pack-skin-xbox360 .pack-body {
+  background:
+    radial-gradient(ellipse 80% 26% at 50% 112%, rgba(82,184,82,.30), transparent 70%),
+    radial-gradient(ellipse 42% 14% at 50% 116%, rgba(255,255,255,.08), transparent 70%),
+    radial-gradient(ellipse 90% 30% at 50% -10%, rgba(82,184,82,.10), transparent 70%),
+    radial-gradient(rgba(255,255,255,.35) 1px, transparent 1.5px),
+    linear-gradient(180deg, #145214 0%, #0c330c 55%, #061706 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 59px 59px, 100% 100%;
+  background-position: 0 0, 0 0, 0 0, 11px 23px, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
+}
+.pack-skin-xbox360 .pack-body::before {
+  background: radial-gradient(ellipse 85% 36% at 50% -8%, rgba(82,184,82,.14), transparent 70%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 62%); mask-image: linear-gradient(180deg, #000 0%, transparent 62%);
+}
+.pack-skin-xbox360 .crimp { background: repeating-linear-gradient(100deg, rgba(0,0,0,.55) 0 4px, rgba(82,184,82,.55) 4px 6px, rgba(255,255,255,.25) 6px 9px); }
+.pack-skin-xbox360 .crimp.bottom { background: repeating-linear-gradient(100deg, rgba(0,0,0,.66) 0 4px, rgba(16,124,16,.5) 4px 6px, rgba(255,255,255,.12) 6px 9px); }
+.pack-skin-xbox360 .pack-top::after { border-bottom-color: rgba(154,230,154,.65); }
+.pack-skin-xbox360 .pack-code { color: #ffffff; opacity: .95; text-shadow: 0 1px 0 rgba(0,0,0,.5), 0 0 12px rgba(82,184,82,.8); }
+.pack-skin-xbox360 .pack-emblem { background:
+  radial-gradient(circle at 35% 30%, rgba(82,184,82,.40), rgba(10,10,12,.94) 72%);
+  border-color: rgba(154,230,154,.9); box-shadow: 0 0 26px rgba(82,184,82,.5), inset 0 0 18px rgba(82,184,82,.25); text-shadow: 0 0 16px rgba(255,255,255,.9); }
+.pack-skin-xbox360 .pack-name { color: #ffffff; text-shadow: 0 0 14px rgba(82,184,82,.8), 0 2px 8px rgba(0,0,0,.6); }
+.pack-skin-xbox360 .pack-sub { color: #d7ead7; }
+
+/* ---------- 2. Full-bleed fronts (the box scan IS the card) ----------
+   Same pattern as Pokémon / MTG / N64: the site's printed chrome (name
+   row, subtitle/rarity row, details box, footer) is hidden for this set
+   only — name/subtitle/details/rarity still live in the set data and
+   show in the collection and card modal. The art fills the whole inner
+   panel; what remains of the stock face is the rarity frame itself:
+   .front's padding, painted by the stock rarity backgrounds (var(--rc)
+   gradients — slate Common, green Uncommon, blue Rare, purple Epic,
+   gold Legendary, rainbow conic Chase). The frame lives on .front,
+   which is backface-hidden while the card is face-down, so there is NO
+   pre-flip rarity tell. Holo / variant overlays are .front/.card
+   pseudo-elements and keep working over the scan. Xbox 360 fronts are
+   standard portrait (~0.71), so the stock card shape, card back and
+   reveal grid all work unchanged — no further sections needed. */
+.card[data-set="xbox360"] .front { padding: 2.2cqw; }
+.card[data-set="xbox360"].r-chase .front { padding: 3.3cqw; }
+.card[data-set="xbox360"] .cf {
+  padding: 0; gap: 0; background: #000; border-radius: 2.6cqw; overflow: hidden;
+}
+.card[data-set="xbox360"] .cf-top,
+.card[data-set="xbox360"] .cf-type,
+.card[data-set="xbox360"] .cf-details,
+.card[data-set="xbox360"] .cf-foot { display: none; }
+.card[data-set="xbox360"] .cf-art {
+  flex: 1 1 auto; aspect-ratio: auto; border: 0; border-radius: 0; background: #000;
+}
+.card[data-set="xbox360"] .cf-art img { object-fit: cover; }
