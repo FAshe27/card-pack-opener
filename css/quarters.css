@@ -100,14 +100,15 @@
    every side — background-size: contain behaviour, the coin never
    overflows the frame. The site-printed name sits under it like a label.
    (Franklin's call 2026-11-30: quarter face replaced the leather pouch
-   art that shipped first.) */
+   art that shipped first; later the same day he shrank it — the coin is
+   now a small disc (a ::after with border-radius 50%, which also clips
+   away the scan's white square corners) floating over the backdrop.) */
 .pack-skin-quarters .pack-top {
   background: linear-gradient(180deg, #6e4525 0%, #54341a 60%, #3c2410 100%);
 }
 .pack-skin-quarters .pack-top::after { border-bottom-color: rgba(255,225,180,.55); }
 .pack-skin-quarters .pack-body {
   background:
-    url('../assets/sets/quarters/images/obverse.webp') center 30% / auto 74% no-repeat,
     radial-gradient(ellipse 85% 30% at 50% -8%, rgba(255,205,140,.16), transparent 70%),
     radial-gradient(ellipse 80% 26% at 50% 112%, rgba(0,0,0,.5), transparent 70%),
     linear-gradient(180deg, #2e1c0d 0%, #201305 55%, #140b02 100%);
@@ -119,6 +120,14 @@
 }
 .pack-skin-quarters .crimp { background: repeating-linear-gradient(100deg, rgba(0,0,0,.5) 0 4px, rgba(190,140,85,.5) 4px 6px, rgba(255,235,200,.22) 6px 9px); }
 .pack-skin-quarters .crimp.bottom { background: repeating-linear-gradient(100deg, rgba(0,0,0,.6) 0 4px, rgba(140,95,50,.45) 4px 6px, rgba(255,235,200,.12) 6px 9px); }
+/* The quarter disc: a round-clipped obverse, roughly half the pack's
+   width, centred over the backdrop above the printed name. */
+.pack-skin-quarters .pack-body::after {
+  content: ""; position: absolute; left: 50%; top: 7%; width: 56%; aspect-ratio: 1 / 1;
+  transform: translateX(-50%); border-radius: 50%; pointer-events: none;
+  background: url('../assets/sets/quarters/images/obverse.webp') center / cover no-repeat;
+  box-shadow: 0 4px 14px rgba(0,0,0,.55), inset 0 0 0 2px rgba(0,0,0,.25);
+}
 /* The quarter face replaces the printed emblem medallion. */
 .pack-skin-quarters .pack-emblem { display: none; }
 .pack-skin-quarters .pack-code { color: #ffe9c4; opacity: .95; text-shadow: 0 1px 0 rgba(0,0,0,.6), 0 0 12px rgba(255,190,110,.55); }
