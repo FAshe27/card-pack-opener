@@ -14,6 +14,7 @@ CardSets.register({
   "name": "US Quarters",
   "emblem": "🪙",
   "skin": "quarters",
+  "unit": "coins",
   "slots": [
    {
     "count": 1,
