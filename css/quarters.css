@@ -21,6 +21,15 @@
 .pb-pin .bounty-want .card[data-set="quarters"] {
   aspect-ratio: 1 / 1; align-self: center; border-radius: 50%;
 }
+/* The collection / gallery grids re-impose the standard card radius with
+   a stronger rule (.coll-grid .card:not([data-set="periodic"])), which
+   the plain rule above loses to — the coin faces stayed round but the
+   .card box (and the turned-in / vaulted box-shadows that follow it)
+   rendered as a rounded rectangle around the disc (Franklin, 2026-11-30).
+   Match that strength here so the trim hugs the coin. */
+.coll-grid .card[data-set="quarters"],
+.gb-grid .card[data-set="quarters"],
+.stat-gallery-item .card[data-set="quarters"] { border-radius: 50%; }
 .card[data-set="quarters"] .front,
 .card[data-set="quarters"] .back { border-radius: 50%; }
 
