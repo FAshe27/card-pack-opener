@@ -82,6 +82,22 @@
    reveal (box-shadow only, so deal/flip animations are untouched). */
 .card.flippable:not(.flipped)[data-set="quarters"] { box-shadow: none !important; }
 
+/* ---------- 4b. Prize slips in a round pack ----------
+   Ticket/token/credit slip faces are sized for portrait cards: their
+   stacked emoji / title / subtitle runs ~100cqw tall, so inside a 1:1
+   disc the top and bottom lines clip against the circle (Franklin,
+   2026-11-30: "Ka-ching!" lost its g). Shrink the stack for quarters
+   slips only — every other set's slips are untouched. */
+.card[data-set="quarters"].ticket-card .ticket-face,
+.card[data-set="quarters"].token-card .token-face,
+.card[data-set="quarters"].credit-card .credit-face { font-size: 25cqw; gap: 4cqw; padding: 12cqw; }
+.card[data-set="quarters"].ticket-card .ticket-face b,
+.card[data-set="quarters"].token-card .token-face b,
+.card[data-set="quarters"].credit-card .credit-face b { font-size: 9.2cqw; }
+.card[data-set="quarters"].ticket-card .ticket-face span,
+.card[data-set="quarters"].token-card .token-face span,
+.card[data-set="quarters"].credit-card .credit-face span { font-size: 8.6cqw; }
+
 /* ---------- 5. Reveal grid for this set ----------
    A pouch holds 4 coins: 2-across on phones, 4-across (one row) from
    700px up. The reveal grid is a flex wrap, so per-card width sets the
