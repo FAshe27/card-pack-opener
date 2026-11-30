@@ -64,11 +64,19 @@
 
 /* ---------- 4. Card back: the Washington obverse ----------
    Every state quarter shares the same heads side, so the set's card back
-   IS the real obverse scan, edge to edge in the disc. */
+   IS the real obverse scan, edge to edge in the disc. The stock back
+   chrome (the rotated-square code emblem and the printed set name) is
+   hidden for this set — the coin already says everything (Franklin,
+   2026-11-30) — following the space/plants precedent. The back face
+   drops its stock gradient padding ring: the disc sits on black, so a
+   face-down coin's outline is black. */
+.card[data-set="quarters"] .back { padding: 0; background: #000; }
 .card[data-set="quarters"] .cb {
-  border-radius: 50%;
+  border: 0; border-radius: 50%;
   background: #101010 url('../assets/sets/quarters/images/obverse.webp') center / cover no-repeat;
 }
+.card[data-set="quarters"] .cb-emblem,
+.card[data-set="quarters"] .cb-name { display: none; }
 
 /* NO PRE-FLIP TELLS: no rarity glow while a coin sits face-down in the
    reveal (box-shadow only, so deal/flip animations are untouched). */
