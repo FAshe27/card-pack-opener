@@ -90,7 +90,8 @@ window.CardSets.bootIndex = {
   "xbox",
   "quarters",
   "farmers-market",
-  "gameboy"
+  "gameboy",
+  "ps2"
  ],
  "sets": {
   "birdwatching": {
@@ -1352,6 +1353,20 @@ window.CardSets.bootIndex = {
    "primary": "#89a80e",
    "secondary": "#37401f",
    "total": 350
+  },
+  "ps2": {
+   "files": [
+    "ps2.js"
+   ],
+   "name": "PlayStation 2",
+   "code": "PS2",
+   "emblem": "💿",
+   "packName": "PlayStation 2",
+   "skin": "ps2",
+   "css": "ps2",
+   "primary": "#0072ce",
+   "secondary": "#1a1a2e",
+   "total": 500
   }
  }
 };
