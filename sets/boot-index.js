@@ -89,7 +89,8 @@ window.CardSets.bootIndex = {
   "xbox360",
   "xbox",
   "quarters",
-  "farmers-market"
+  "farmers-market",
+  "gameboy"
  ],
  "sets": {
   "birdwatching": {
@@ -1337,6 +1338,20 @@ window.CardSets.bootIndex = {
    "primary": "#2f6b2f",
    "secondary": "#f2c14e",
    "total": 216
+  },
+  "gameboy": {
+   "files": [
+    "gameboy.js"
+   ],
+   "name": "Nintendo Game Boy",
+   "code": "GB",
+   "emblem": "🎮",
+   "packName": "Game Boy",
+   "skin": "gameboy",
+   "css": "gameboy",
+   "primary": "#89a80e",
+   "secondary": "#37401f",
+   "total": 350
   }
  }
 };
