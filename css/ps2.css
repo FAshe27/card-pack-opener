@@ -1,0 +1,130 @@
+/* pack skin "ps2": PLACEHOLDER pure-CSS skin — matte black PS2-era
+   shell with the PlayStation blue accent (class pack-skin-ps2).
+   *** PLACEHOLDER pending Franklin's baked art *** — a stand-in until
+   his own pack art replaces it; it touches nothing shared — this file
+   is scoped to the ps2 set.
+   The set's cards are full-bleed portrait box fronts (PS2 games ship
+   in tall DVD keep-cases, not square jewel cases): section 2 hides
+   all site-printed face chrome so the box scan IS the card, section 3
+   gives the art its keep-case sheen, section 4 sets the card's DVD
+   portrait shape, and section 5 sets the reveal grid for this set.
+   STAGED: this sheet is not loaded by the live site (no boot-index
+   entry), so none of these rules affect the game yet. */
+
+/* ---------- 1. Pack skin ---------- */
+.pack-skin-ps2 .pack-top {
+  background:
+    linear-gradient(115deg, transparent 30%, rgba(0,114,206,.22) 46%, rgba(0,114,206,.12) 58%, transparent 74%),
+    radial-gradient(ellipse 120px 26px at 28% 20%, rgba(255,255,255,.10), transparent 70%),
+    radial-gradient(rgba(0,114,206,.5) 1px, transparent 1.5px),
+    radial-gradient(rgba(223,0,36,.45) 1px, transparent 1.5px),
+    radial-gradient(rgba(0,167,88,.45) 1px, transparent 1.5px),
+    radial-gradient(rgba(238,0,140,.4) 1px, transparent 1.5px),
+    linear-gradient(180deg, #17171c 0%, #101014 60%, #050508 100%);
+  background-size: 100% 100%, 100% 100%, 53px 53px, 67px 67px, 79px 79px, 97px 97px, 100% 100%;
+  background-position: 0 0, 0 0, 4px 2px, 19px 11px, 31px 23px, 7px 41px, 0 0;
+}
+.pack-skin-ps2 .pack-body {
+  background:
+    radial-gradient(ellipse 80% 26% at 50% 112%, rgba(0,114,206,.30), transparent 70%),
+    radial-gradient(ellipse 42% 14% at 50% 116%, rgba(255,255,255,.06), transparent 70%),
+    radial-gradient(ellipse 90% 30% at 50% -10%, rgba(0,114,206,.12), transparent 70%),
+    radial-gradient(rgba(255,255,255,.22) 1px, transparent 1.5px),
+    linear-gradient(180deg, #131318 0%, #0b0b10 55%, #050508 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 59px 59px, 100% 100%;
+  background-position: 0 0, 0 0, 0 0, 11px 23px, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
+}
+.pack-skin-ps2 .pack-body::before {
+  background: radial-gradient(ellipse 85% 36% at 50% -8%, rgba(0,114,206,.16), transparent 70%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 62%); mask-image: linear-gradient(180deg, #000 0%, transparent 62%);
+}
+.pack-skin-ps2 .crimp { background: repeating-linear-gradient(100deg, rgba(0,0,0,.6) 0 4px, rgba(0,114,206,.55) 4px 6px, rgba(255,255,255,.18) 6px 9px); }
+.pack-skin-ps2 .crimp.bottom { background: repeating-linear-gradient(100deg, rgba(0,0,0,.7) 0 4px, rgba(0,60,120,.55) 4px 6px, rgba(255,255,255,.08) 6px 9px); }
+.pack-skin-ps2 .pack-top::after { border-bottom-color: rgba(120,190,255,.65); }
+.pack-skin-ps2 .pack-code { color: #ffffff; opacity: .95; text-shadow: 0 1px 0 rgba(0,0,0,.5), 0 0 12px rgba(0,114,206,.9); }
+.pack-skin-ps2 .pack-emblem { background:
+  radial-gradient(circle at 35% 30%, rgba(0,114,206,.45), rgba(5,5,8,.94) 72%);
+  border-color: rgba(120,190,255,.9); box-shadow: 0 0 26px rgba(0,114,206,.55), inset 0 0 18px rgba(0,114,206,.25); text-shadow: 0 0 16px rgba(255,255,255,.9); }
+.pack-skin-ps2 .pack-name { color: #ffffff; text-shadow: 0 0 14px rgba(0,114,206,.85), 0 2px 8px rgba(0,0,0,.6); }
+.pack-skin-ps2 .pack-sub { color: #cfd4de; }
+
+/* ---------- 2. Full-bleed fronts (the cover scan IS the card) ----------
+   Same pattern as PS1 / Game Boy: the site's printed chrome
+   (name row, subtitle/rarity row, details box, footer) is hidden for
+   this set only — name/subtitle/details/rarity still live in the set
+   data and show in the collection and card modal. The art fills the
+   whole inner panel; what remains of the stock face is the rarity
+   frame itself: .front's padding, painted by the stock rarity
+   backgrounds (var(--rc) gradients — slate Common, green Uncommon,
+   blue Rare, purple Epic, gold Legendary, rainbow conic Chase). The
+   frame lives on .front, which is backface-hidden while the card is
+   face-down, so there is NO pre-flip rarity tell. Holo / variant
+   overlays are .front/.card pseudo-elements and keep working over
+   the scan. */
+.card[data-set="ps2"] .front { padding: 2.2cqw; }
+.card[data-set="ps2"].r-chase .front { padding: 3.3cqw; }
+.card[data-set="ps2"] .cf {
+  padding: 0; gap: 0; background: #000; border-radius: 2.6cqw; overflow: hidden;
+}
+.card[data-set="ps2"] .cf-top,
+.card[data-set="ps2"] .cf-type,
+.card[data-set="ps2"] .cf-details,
+.card[data-set="ps2"] .cf-foot { display: none; }
+.card[data-set="ps2"] .cf-art {
+  flex: 1 1 auto; aspect-ratio: auto; border: 0; border-radius: 0; background: #000;
+}
+.card[data-set="ps2"] .cf-art img { object-fit: cover; }
+
+/* ---------- 3. Box treatment ----------
+   The scan is the DVD keep-case front; this overlay is a light gloss
+   sweep with the inner edge shadow of a cased game — pure paint on
+   .cf-art::after, no layout, no animation, so flips and holo
+   overlays are untouched. */
+.card[data-set="ps2"] .cf-art { position: relative; }
+.card[data-set="ps2"] .cf-art::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 2px, rgba(0,0,0,.14) 2px 4px, transparent 4px 9px),
+    linear-gradient(115deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.03) 26%, transparent 42%),
+    linear-gradient(245deg, rgba(255,255,255,.06) 0%, transparent 34%);
+  background-size: 3.2% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.18),
+    inset 0 0 22px rgba(0,0,0,.38),
+    inset 2px 0 6px rgba(0,0,0,.35);
+}
+
+/* ---------- 4. DVD keep-case portrait shape ----------
+   A PS2 box front is a tall DVD keep-case insert (about 129 x 184mm,
+   ~0.70 width/height), so the card takes that portrait ratio instead
+   of the stock shape or the PS1/Game Boy square. Like the other
+   shaped sets, the card keeps the grid slot's width and centres
+   vertically in surfaces built for other card shapes.
+   Outer radius = ring (2.2%) + inner panel (2.6%); Chase's thicker
+   ring (3.3cqw) makes it (3.3 + 2.6)%. */
+.card[data-set="ps2"],
+.reveal-grid .card[data-set="ps2"],
+.trade-face .card[data-set="ps2"],
+.trade-card .card[data-set="ps2"],
+.pb-pin .bounty-want .card[data-set="ps2"] {
+  aspect-ratio: 129 / 184; align-self: center; border-radius: 4.8%;
+}
+.card[data-set="ps2"].r-chase,
+.reveal-grid .card[data-set="ps2"].r-chase,
+.trade-face .card[data-set="ps2"].r-chase,
+.trade-card .card[data-set="ps2"].r-chase,
+.pb-pin .bounty-want .card[data-set="ps2"].r-chase { border-radius: 5.9%; }
+.pb-pin .bounty-want .card[data-set="ps2"] .cf { border-radius: 2.6cqw; }
+
+/* ---------- 5. Reveal grid for this set ----------
+   A 6-card pack of tall DVD covers: 2-across on phones would make a
+   cover ~170px wide and its spine text mush at portrait height, and
+   the stock 3-across phone rule shrinks it to ~110px — so 2-across
+   on phones, 3-across from 700px up (3+3). The reveal grid is a flex
+   wrap, so the per-card width is what sets the columns. */
+.reveal-grid .card[data-set="ps2"] { width: calc(50% - 8px); }
+@media (min-width: 700px) {
+  .reveal-grid .card[data-set="ps2"] { width: calc(33.333% - 11px); }
+}
