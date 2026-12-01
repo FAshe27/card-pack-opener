@@ -1,3 +1,4 @@
+# One-shot PNG cleanup manifest: 686 dead PS1/N64 PNG duplicates (audit 2026-12-01).
 assets/sets/n64/images/007-the-world-is-not-enough.png
 assets/sets/n64/images/1080-snowboarding.png
 assets/sets/n64/images/aerofighters-assault.png
