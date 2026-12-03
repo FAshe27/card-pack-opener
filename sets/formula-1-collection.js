@@ -1110,7 +1110,7 @@ CardSets.register({
       "id": "eddie-irvine",
       "subtitle": "Driver",
       "details": "4 wins; nearly champion in 1999.",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Eddie_Irvine_after_the_1999_Australian_Grand_Prix.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "image": "assets/sets/formula-1-collection/images/eddie-irvine.jpg"
     },
     {
       "name": "Jean Alesi",

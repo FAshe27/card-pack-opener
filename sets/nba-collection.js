@@ -1982,7 +1982,7 @@ CardSets.register({
       "id": "kon-knueppel",
       "subtitle": "Shooting Guard",
       "details": "2025 No. 4 pick; Duke sharpshooter.",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Kon_Knueppel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "image": "https://r2.thesportsdb.com/images/media/player/render/0tfy6o1759666042.png"
     },
     {
       "name": "Tidjane Salaün",

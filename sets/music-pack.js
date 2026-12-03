@@ -38,7 +38,7 @@ CardSets.register({
       "id": "the-dark-side-of-the-moon",
       "subtitle": "Rock",
       "details": "Pink Floyd (1973): the all-time chart longevity record; a sonic landmark.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Dark_Side_of_the_Moon.png/250px-Dark_Side_of_the_Moon.png"
+      "image": "https://upload.wikimedia.org/wikipedia/en/f/f6/The_Dark_Side_of_the_Moon_cover.jpeg"
     },
     {
       "name": "Nevermind",
@@ -1702,7 +1702,7 @@ CardSets.register({
       "id": "channel-orange",
       "subtitle": "R&B",
       "details": "Frank Ocean (2012): Thinkin Bout You; 2012's landmark.",
-      "image": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/28/Channel_ORANGE.jpg/250px-Channel_ORANGE.jpg"
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/28/Channel_ORANGE.jpg"
     },
     {
       "name": "Ctrl",
