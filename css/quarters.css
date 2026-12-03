@@ -124,9 +124,15 @@
    A pouch holds 4 coins: 2-across on phones, 4-across (one row) from
    700px up. The reveal grid is a flex wrap, so per-card width sets the
    columns. */
-.reveal-grid .card[data-set="quarters"] { width: calc(50% - 8px); }
+/* Jumbled guard (2026-12-03): these widths are this set's SOLO-pack layout.
+   The :not(:has(...)) guard switches them off whenever the reveal grid holds
+   a card from any other set (a Jumbled Mess pull), so a lone shaped card
+   falls back to the shared --cardw solver width instead of claiming a third
+   of a mixed grid. Slips carry the pack set's data-set, so a solo pack with
+   a slip still counts as solo. */
+.reveal-grid:not(:has(> .card:not([data-set="quarters"]))) .card[data-set="quarters"] { width: calc(50% - 8px); }
 @media (min-width: 700px) {
-  .reveal-grid .card[data-set="quarters"] { width: calc(25% - 12px); }
+  .reveal-grid:not(:has(> .card:not([data-set="quarters"]))) .card[data-set="quarters"] { width: calc(25% - 12px); }
 }
 
 /* ---------- 6. Pack skin "quarters": the face of a quarter ----------
