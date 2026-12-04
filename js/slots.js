@@ -1,8 +1,9 @@
 /* Slot machine arcade game (Franklin's spec, 2026-10-11).
    2 tokens per spin, server-authoritative reels (public.cps_slot_spin).
    Bet buttons: 1 / 5 / 10 spins, auto-spun sequentially.
-   Triples pay packs only: common 0+3J / uncommon 3+3J / rare 5+5J /
-   epic 10+10J / legendary 20+20J / chase 50+25J (random + Jumbled Mess).
+   Triples pay packs only: common 0+6J / uncommon 6+6J / rare 10+10J /
+   epic 20+20J / legendary 40+40J / chase 100+50J (random + Jumbled Mess).
+   A pair (exactly two matching reels) pays 1 Jumbled Mess pack (247).
    Global announcement on legendary/chase tiers (server-side).
    Consumes CPS.appCtx (S, $, esc, toast, isCloud, ...). Loads after js/app.js.
    Mount with CPS.slots.mount(el) from the Arcade view render (one line in
@@ -16,12 +17,12 @@
     epic: 'Epic', legendary: 'Legendary', chase: 'Chase'
   };
   var PAYTABLE = [
-    ['common', '3 Jumbled Mess packs'],
-    ['uncommon', '3 random packs + 3 Jumbled Mess'],
-    ['rare', '5 random packs + 5 Jumbled Mess'],
-    ['epic', '10 random packs + 10 Jumbled Mess'],
-    ['legendary', '20 random packs + 20 Jumbled Mess'],
-    ['chase', '50 random packs + 25 Jumbled Mess']
+    ['common', '6 Jumbled Mess packs'],
+    ['uncommon', '6 random packs + 6 Jumbled Mess'],
+    ['rare', '10 random packs + 10 Jumbled Mess'],
+    ['epic', '20 random packs + 20 Jumbled Mess'],
+    ['legendary', '40 random packs + 40 Jumbled Mess'],
+    ['chase', '100 random packs + 50 Jumbled Mess']
   ];
   var spinning = false;
 
@@ -30,6 +31,7 @@
   }
 
   function prizeText(r) {
+    if (r.pair) return 'PAIR! +1 Jumbled Mess pack';
     var parts = [];
     if (r.packs_random > 0) parts.push(r.packs_random + ' random pack' + (r.packs_random === 1 ? '' : 's'));
     if (r.packs_jumbled > 0) parts.push(r.packs_jumbled + ' Jumbled Mess');
@@ -172,7 +174,7 @@
         ' win' + (wins.length === 1 ? '' : 's');
       if (wins.length) summary += ' (+' + totRandom + ' random, +' + totJumbled + ' Jumbled)';
       if (stoppedEarly) summary += ' — stopped early (out of tokens)';
-      else if (!wins.length) summary += ' — no triples, spin again!';
+      else if (!wins.length) summary += ' — no matches, spin again!';
       html += '<div class="slot-summary muted small">' + escHtml(summary) + '</div>';
       if (wins.length && ctx.toast) ctx.toast('🎰 ' + wins.length + ' win' + (wins.length === 1 ? '' : 's') + '!');
     }

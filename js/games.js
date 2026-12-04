@@ -76,9 +76,6 @@
         '<span class="arc-pegs"><i></i><i></i><i></i><i></i><i></i></span>' +
         '<span class="arc-bins"><i></i><i></i><i></i><i></i><i></i></span></div>';
     }
-    if (key === 'roulette') {
-      return '<div class="arc-art-roulette" aria-hidden="true"><span class="arc-wheel"><i></i></span></div>';
-    }
     if (key === 'vaultbreaker') {
       var cells = '';
       for (var vi = 0; vi < 15; vi++) cells += '<i></i>';
@@ -105,11 +102,9 @@
     { id: 'slots', title: 'SLOTS', tag: '2 🪙 a spin', accent: 'slots',
       blurb: 'Match three rarity symbols to win packs. Legendary and Chase triples are announced to everyone!' },
     { id: 'plinko', title: 'PLINKO', tag: '3 🪙 a drop', accent: 'plinko', view: 'sbx-plinko',
-      blurb: 'Drop a chip down 8 rows of pegs — centre bins pay tokens, edge bins pay big packs.' },
+      blurb: 'Drop a chip down 8 rows of pegs — every bin pays, and the edge bins pay big packs.' },
     { id: 'scratchoffs', title: 'SCRATCHOFFS', tag: '2 🪙 a ticket', accent: 'scratch', view: 'sbx-scratchoffs',
       blurb: 'Buy a ticket in 3 tiers, scratch 9 foil spots, match 3 of a rarity to win packs.' }
-    ,{ id: 'roulette', title: 'ROULETTE', tag: 'From 1 🪙 a spin', accent: 'roulette', view: 'sbx-roulette',
-      blurb: 'Standard European roulette — place a token on any bet space on a real number table, paid at the standard odds.' }
     ,{ id: 'vaultbreaker', title: 'VAULT BREAKER', tag: '3 🪙 a run', accent: 'vault', view: 'sbx-vaultbreaker',
       blurb: 'Crack a 5×5 vault tile by tile — cash out any time, but hidden alarms end the run. Bigger vault, bigger prize.' }
     ,{ id: 'wordle', title: 'WORDGUESSER', tag: 'Free daily game', accent: 'wordle', view: 'sbx-wordle',

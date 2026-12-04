@@ -28,17 +28,17 @@
   var CONFIG = {
     tiers: [
       { id: 'jumbled', name: 'Jumbled Scratch', cost: 2, prizes: {
-        common:    { pr: 0, pj: 1 }, uncommon: { pr: 0, pj: 2 },
-        rare:      { pr: 1, pj: 2 }, epic:     { pr: 2, pj: 2 },
-        legendary: { pr: 3, pj: 3 }, chase:    { pr: 5, pj: 5 } } },
+        common:    { pr: 0, pj: 2 }, uncommon: { pr: 0, pj: 4 },
+        rare:      { pr: 2, pj: 4 }, epic:     { pr: 4, pj: 4 },
+        legendary: { pr: 6, pj: 6 }, chase:    { pr: 10, pj: 10 } } },
       { id: 'lucky', name: 'Lucky Scratch', cost: 5, prizes: {
-        common:    { pr: 1, pj: 1 }, uncommon: { pr: 2, pj: 2 },
-        rare:      { pr: 4, pj: 4 }, epic:     { pr: 6, pj: 6 },
-        legendary: { pr: 10, pj: 10 }, chase:  { pr: 20, pj: 20 } } },
-      { id: 'chase', name: 'Chase Scratch', cost: 10, prizes: {
         common:    { pr: 2, pj: 2 }, uncommon: { pr: 4, pj: 4 },
         rare:      { pr: 8, pj: 8 }, epic:     { pr: 12, pj: 12 },
-        legendary: { pr: 25, pj: 25 }, chase:  { pr: 50, pj: 25 } } }
+        legendary: { pr: 20, pj: 20 }, chase:  { pr: 40, pj: 40 } } },
+      { id: 'chase', name: 'Chase Scratch', cost: 10, prizes: {
+        common:    { pr: 4, pj: 4 }, uncommon: { pr: 8, pj: 8 },
+        rare:      { pr: 16, pj: 16 }, epic:     { pr: 24, pj: 24 },
+        legendary: { pr: 50, pj: 50 }, chase:  { pr: 100, pj: 50 } } }
     ]
   };
   /* ===================================================================== */

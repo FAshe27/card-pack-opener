@@ -25,17 +25,17 @@
     rows: 8,                 // peg rows -> rows + 1 bins
     // One entry per bin, left to right. tokens = tokens paid back,
     // pr = random packs, pj = Jumbled Mess packs. Display copy of
-    // cps.plinko_prize (migration 145) — the server pays its own table.
+    // cps.plinko_prize (migration 247) — the server pays its own table.
     bins: [
-      { label: '20 random packs',                  tokens: 0, pr: 20, pj: 0 },
-      { label: '3 random packs + 3 jumbled packs', tokens: 0, pr: 3,  pj: 3 },
-      { label: '1 jumbled pack',                   tokens: 0, pr: 0,  pj: 1 },
+      { label: '25 random packs',                  tokens: 0, pr: 25, pj: 0 },
+      { label: '4 random packs + 4 jumbled packs', tokens: 0, pr: 4,  pj: 4 },
+      { label: '2 jumbled packs',                  tokens: 0, pr: 0,  pj: 2 },
       { label: '1 token',                          tokens: 1, pr: 0,  pj: 0 },
-      { label: '1 random pack',                    tokens: 0, pr: 1,  pj: 0 },
+      { label: '4 random packs',                   tokens: 0, pr: 4,  pj: 0 },
       { label: '1 token',                          tokens: 1, pr: 0,  pj: 0 },
-      { label: '1 jumbled pack',                   tokens: 0, pr: 0,  pj: 1 },
-      { label: '3 random packs + 3 jumbled packs', tokens: 0, pr: 3,  pj: 3 },
-      { label: '20 random packs',                  tokens: 0, pr: 20, pj: 0 }
+      { label: '2 jumbled packs',                  tokens: 0, pr: 0,  pj: 2 },
+      { label: '4 random packs + 4 jumbled packs', tokens: 0, pr: 4,  pj: 4 },
+      { label: '25 random packs',                  tokens: 0, pr: 25, pj: 0 }
     ]
   };
   /* ===================================================================== */
