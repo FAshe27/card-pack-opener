@@ -25,17 +25,17 @@
     rows: 8,                 // peg rows -> rows + 1 bins
     // One entry per bin, left to right. tokens = tokens paid back,
     // pr = random packs, pj = Jumbled Mess packs. Display copy of
-    // cps.plinko_prize (migration 247) — the server pays its own table.
+    // cps.plinko_prize (migration 250) — the server pays its own table.
     bins: [
-      { label: '25 random packs',                  tokens: 0, pr: 25, pj: 0 },
-      { label: '4 random packs + 4 jumbled packs', tokens: 0, pr: 4,  pj: 4 },
-      { label: '2 jumbled packs',                  tokens: 0, pr: 0,  pj: 2 },
+      { label: '30 random packs',                  tokens: 0, pr: 30, pj: 0 },
+      { label: '6 random packs + 6 jumbled packs', tokens: 0, pr: 6,  pj: 6 },
+      { label: '3 jumbled packs',                  tokens: 0, pr: 0,  pj: 3 },
       { label: '1 token',                          tokens: 1, pr: 0,  pj: 0 },
-      { label: '4 random packs',                   tokens: 0, pr: 4,  pj: 0 },
+      { label: '6 random packs',                   tokens: 0, pr: 6,  pj: 0 },
       { label: '1 token',                          tokens: 1, pr: 0,  pj: 0 },
-      { label: '2 jumbled packs',                  tokens: 0, pr: 0,  pj: 2 },
-      { label: '4 random packs + 4 jumbled packs', tokens: 0, pr: 4,  pj: 4 },
-      { label: '25 random packs',                  tokens: 0, pr: 25, pj: 0 }
+      { label: '3 jumbled packs',                  tokens: 0, pr: 0,  pj: 3 },
+      { label: '6 random packs + 6 jumbled packs', tokens: 0, pr: 6,  pj: 6 },
+      { label: '30 random packs',                  tokens: 0, pr: 30, pj: 0 }
     ]
   };
   /* ===================================================================== */
@@ -323,20 +323,20 @@
     var chip = q('#plkChip');
     if (!chip || !root) { settle(path, prize, done); return; }
     qa('.plk-bin').forEach(function (b) { b.classList.remove('plk-bin-hit'); });
-    var hopMs = fast ? 50 : 185;
+    var hopMs = fast ? 50 : 123; // single drops run at 1.5x speed (2026-12-08)
     // offsets[r] = chip offset (in u) when it sits on peg row r
     var offsets = [0], i;
     for (i = 0; i < CONFIG.rows - 1; i++) offsets.push(offsets[i] + path.steps[i] * 0.5);
     var binOffsetU = offsets[CONFIG.rows - 1] + path.steps[CONFIG.rows - 1] * 0.5;
     chip.style.display = 'block';
     placeChip(chip, 0, START_Y);
-    hop(chip, { x: 0, y: START_Y }, { x: 0, y: pegY(0) }, fast ? 40 : 130, 0, function () {
+    hop(chip, { x: 0, y: START_Y }, { x: 0, y: pegY(0) }, fast ? 40 : 87, 0, function () {
       flashPeg(0, 0);
       var r = 0;
       (function nextPeg() {
         if (r >= CONFIG.rows - 1) {
           hop(chip, { x: offsets[CONFIG.rows - 1], y: pegY(CONFIG.rows - 1) },
-              { x: binOffsetU, y: BIN_Y }, fast ? 40 : 160, 0, function () {
+              { x: binOffsetU, y: BIN_Y }, fast ? 40 : 107, 0, function () {
             var binEl = q('.plk-bin[data-bin="' + path.bin + '"]');
             if (binEl) binEl.classList.add('plk-bin-hit');
             chip.style.display = 'none';
