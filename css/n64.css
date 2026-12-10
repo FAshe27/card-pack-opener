@@ -104,10 +104,13 @@
    a card from any other set (a Jumbled Mess pull), so a lone shaped card
    falls back to the shared --cardw solver width instead of claiming a third
    of a mixed grid. Slips carry the pack set's data-set, so a solo pack with
-   a slip still counts as solo. */
+   a slip still counts as solo.
+   Solver width (2026-12-10): at >=700px the width is var(--cardw, ...)
+   so a Stuffed pack follows the fit solver's column plan instead of
+   taking its share of the widened grid (giant cards). */
 .reveal-grid:not(:has(> .card:not([data-set="n64"]))) .card[data-set="n64"] { width: calc(50% - 8px); }
 @media (min-width: 700px) {
-  .reveal-grid:not(:has(> .card:not([data-set="n64"]))) .card[data-set="n64"] { width: calc(33.333% - 11px); }
+  .reveal-grid:not(:has(> .card:not([data-set="n64"]))) .card[data-set="n64"] { width: var(--cardw, calc(33.333% - 11px)); }
 }
 
 /* ---------- 4. Card back (landscape fit) ----------
