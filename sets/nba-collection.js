@@ -1174,7 +1174,7 @@ CardSets.register({
       "id": "tyler-herro",
       "subtitle": "Shooting Guard",
       "details": "2022 Sixth Man of the Year.",
-      "image": "https://dymlcaxjpm5z9.cloudfront.net/wp-content/uploads/2026/08/09183328/Bucks_Herro%27s_Homecoming_Basketball_16237-870x600.jpg"
+      "image": "https://www.lineups.com/wp-content/uploads/2026/10/2026-10-23T191658Z_956583607_MT1USATODAY30162855_RTRMADP_3_NBA-CHICAGO-BULLS-AT-MILWAUKEE-BUCKS-1-760x400.jpg"
     },
     {
       "name": "Myles Turner",
