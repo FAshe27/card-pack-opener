@@ -1,0 +1,11 @@
+/* FitLock (2026-12-25): on phones, the Open Packs panel fills exactly the
+   visible window — no page scroll, and the Open / Quick Open strip never
+   moves. Cards (and the staged pack) shrink to fit the stage instead.
+   Engaged by js/fitlock.js, which adds .fitlock to <body> only while the
+   packs view is active on a phone-class viewport. Desktop is untouched. */
+@media (max-width: 900px) {
+  body.fitlock { height: 100dvh; overflow: hidden; }
+  body.fitlock #view-packs .packs-panel { display: flex; flex-direction: column; }
+  body.fitlock #stage { flex: 1 1 auto; min-height: 0 !important; }
+  body.fitlock .packs-controls { position: static; flex: 0 0 auto; box-shadow: none; }
+}

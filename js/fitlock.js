@@ -1,0 +1,177 @@
+/* FitLock (2026-12-25): phone-only "window never moves" mode for Open Packs.
+   While the packs view is active on a phone-class viewport:
+     - the packs panel is sized to exactly the visible window (JS sets its
+       height from the live viewport), the page cannot scroll, and the
+       Open / Quick Open strip sits in a fixed place;
+     - the reveal grid is re-solved against the REAL stage box: balanced
+       rows first (a column count that divides the pack, then smallest
+       orphan), card width = min(width fit, height fit, today's cap);
+     - a shrink-to-fit pass then measures the grid's true rect against the
+       stage and keeps shaving the width until it genuinely fits — the
+       guarantee the HTML mockup was missing (it measured a flex-clamped
+       container instead of the content).
+     - the staged/idle pack shrinks via its --pw variable to fit too.
+   It post-corrects after app.js's own solver (which keeps its desktop
+   behaviour); removing this file + fitlock.css + their two tags in
+   index.html fully reverts the feature. */
+(function () {
+  'use strict';
+  function $(s, r) { return (r || document).querySelector(s); }
+  function phone() { return window.innerWidth <= 900 || window.innerHeight <= 500; }
+
+  var view, panel, stage, grid, controls, stageControls, stagePack, stageIdle;
+  var engaged = false, rafPending = false;
+
+  function els() {
+    view = $('#view-packs'); panel = $('#view-packs .packs-panel');
+    stage = $('#stage'); grid = $('#revealGrid');
+    controls = $('#view-packs .packs-controls');
+    stageControls = $('#stageControls'); stagePack = $('#stagePack'); stageIdle = $('#stageIdle');
+    return !!(view && panel && stage && grid && controls);
+  }
+
+  function isActive() { return phone() && view && view.classList.contains('active'); }
+
+  function sizePanel() {
+    var top = panel.getBoundingClientRect().top;
+    panel.style.height = Math.max(300, Math.round(window.innerHeight - top)) + 'px';
+  }
+
+  function stageBox() {
+    var st = getComputedStyle(stage);
+    var padT = parseFloat(st.paddingTop) || 0, padB = parseFloat(st.paddingBottom) || 0;
+    var padL = parseFloat(st.paddingLeft) || 0, padR = parseFloat(st.paddingRight) || 0;
+    var scH = 0;
+    if (stageControls && !stageControls.classList.contains('hidden')) scH = stageControls.offsetHeight + 22; /* gap */
+    return {
+      w: stage.clientWidth - padL - padR,
+      h: stage.clientHeight - padT - padB - scH - 10, /* 10: NEW-badge overhang headroom */
+      padT: padT, padB: padB
+    };
+  }
+
+  function cardRatio() {
+    var c = grid.querySelector('.card');
+    if (!c) return 7 / 5;
+    var ar = getComputedStyle(c).aspectRatio || '';
+    var m = ar.match(/([\d.]+)\s*\/\s*([\d.]+)/);
+    if (m) return parseFloat(m[2]) / parseFloat(m[1]);
+    return 7 / 5;
+  }
+
+  function capFor(gridW, playing) {
+    if (playing) {
+      if (window.innerWidth <= 560) return gridW * 0.333 - 8;
+      return (Math.min(gridW, 584) - 32) / 3;
+    }
+    if (window.innerWidth <= 560) return gridW * 0.333 - 8;
+    return Math.max(108, Math.min(184, (gridW - 64) / 5));
+  }
+
+  function solve() {
+    var cards = grid.querySelectorAll('.card');
+    var n = cards.length; if (!n) return;
+    var box = stageBox(); if (box.w <= 0 || box.h <= 0) return;
+    var gap = parseFloat(getComputedStyle(grid).columnGap) || 16;
+    var ratio = cardRatio();
+    var playing = grid.classList.contains('playing-3x3');
+    var cap = capFor(box.w, playing);
+    var best = null;
+    for (var cols = 2; cols <= 5; cols++) {
+      if (playing && cols !== 3) continue;
+      var rows = Math.ceil(n / cols);
+      var w = Math.min((box.w - (cols - 1) * gap) / cols, ((box.h - (rows - 1) * gap) / rows) / ratio, cap);
+      var orphan = (cols - (n % cols)) % cols;
+      var cand = { w: w, cols: cols, rows: rows, orphan: orphan, balanced: orphan === 0 };
+      if (!best) { best = cand; continue; }
+      /* Balanced beats orphaned; then fewest orphans; then widest. */
+      if (cand.balanced !== best.balanced) { if (cand.balanced) best = cand; }
+      else if (cand.orphan !== best.orphan) { if (cand.orphan < best.orphan) best = cand; }
+      else if (cand.w > best.w + 0.5) best = cand;
+    }
+    if (!best) return;
+    var w = best.w;
+    function apply(width) {
+      grid.style.setProperty('--cardw', width.toFixed(1) + 'px');
+      grid.style.maxWidth = Math.ceil(best.cols * width + (best.cols - 1) * gap) + 'px';
+    }
+    apply(w);
+    /* Shrink-to-fit guarantee: measure the grid's real rect against the
+       stage's real rect (content, not the flex-clamped container) and
+       shave until both ends are inside. */
+    var sr = stage.getBoundingClientRect();
+    var limitB = sr.bottom - box.padB - (stageControls && !stageControls.classList.contains('hidden') ? stageControls.offsetHeight + 22 : 0);
+    var limitT = sr.top + box.padT;
+    for (var i = 0; i < 90 && w > 30; i++) {
+      var gr = grid.getBoundingClientRect();
+      if (gr.bottom <= limitB + 1 && gr.top >= limitT - 1) break;
+      w -= 2; apply(w);
+    }
+    grid.dataset.fitlock = best.cols + 'x' + best.rows + '@' + Math.round(w);
+  }
+
+  function fitPackIn(container) {
+    if (!container || container.classList.contains('hidden')) return;
+    var pack = container.querySelector('.pack'); if (!pack) return;
+    var box = stageBox();
+    var availH = box.h + 10; /* pack state has no stageControls */
+    var cur = parseFloat(getComputedStyle(pack).getPropertyValue('--pw')) || 200;
+    if (!pack.dataset.fitPw0) pack.dataset.fitPw0 = cur;
+    var natural = parseFloat(pack.dataset.fitPw0);
+    var pw = natural;
+    /* pack height = pw * 8/5; the rest of the container (hint etc.) is
+       whatever height remains after the pack itself. */
+    var rest = Math.max(0, container.offsetHeight - cur * 1.6);
+    var maxPw = (availH - rest) / 1.6;
+    if (maxPw > 0) pw = Math.min(natural, maxPw);
+    pw = Math.max(90, pw);
+    if (Math.abs(pw - cur) > 0.6) pack.style.setProperty('--pw', pw.toFixed(1) + 'px');
+  }
+
+  function refit() {
+    if (!engaged) return;
+    sizePanel();
+    if (grid && !grid.classList.contains('hidden') && grid.querySelector('.card')) solve();
+    else { fitPackIn(stagePack); fitPackIn(stageIdle); }
+  }
+  function refitSoon() {
+    if (rafPending) return; rafPending = true;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { rafPending = false; refit(); });
+    });
+  }
+  function refitBurst() { refitSoon(); setTimeout(refit, 450); setTimeout(refit, 1100); }
+
+  function engage() {
+    if (!els()) return;
+    var on = isActive();
+    if (on && !engaged) { engaged = true; document.body.classList.add('fitlock'); }
+    if (!on && engaged) {
+      engaged = false; document.body.classList.remove('fitlock');
+      panel.style.height = '';
+      grid.style.removeProperty('--cardw'); grid.style.maxWidth = '';
+      [stagePack, stageIdle].forEach(function (c) {
+        if (!c) return; var p = c.querySelector('.pack');
+        if (p) p.style.removeProperty('--pw');
+      });
+      return;
+    }
+    if (engaged) refitBurst();
+  }
+
+  document.addEventListener('click', function () { if (engaged) refitBurst(); }, true);
+  window.addEventListener('resize', function () { engage(); });
+  window.addEventListener('orientationchange', function () { setTimeout(engage, 250); });
+  if (window.visualViewport) visualViewport.addEventListener('resize', function () { if (engaged) refitSoon(); });
+
+  var mo = new MutationObserver(function () { engage(); });
+  function watch() {
+    if (!els()) { setTimeout(watch, 300); return; }
+    mo.observe(view, { attributes: true, attributeFilter: ['class'], subtree: true, childList: true });
+    document.querySelectorAll('.view').forEach(function (v) {
+      mo.observe(v, { attributes: true, attributeFilter: ['class'] });
+    });
+    engage();
+  }
+  watch();
+})();
