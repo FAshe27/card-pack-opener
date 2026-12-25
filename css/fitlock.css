@@ -8,4 +8,12 @@
   body.fitlock #view-packs .packs-panel { display: flex; flex-direction: column; }
   body.fitlock #stage { flex: 1 1 auto; min-height: 0 !important; }
   body.fitlock .packs-controls { position: static; flex: 0 0 auto; box-shadow: none; }
+  /* The solver's width wins over every per-set phone rule (the shaped
+     sets hard-code 50% / 2-across below 700px, which is why PS2 always
+     dealt 3 rows of 2). Aspect ratios are untouched — only width. */
+  body.fitlock .reveal-grid .card { width: var(--cardw) !important; }
+  /* No flash of unsized cards: the grid stays invisible until fitlock's
+     first solve for this reveal has run (js adds .fitlock-in). */
+  body.fitlock #revealGrid { visibility: hidden; }
+  body.fitlock #revealGrid.fitlock-in { visibility: visible; }
 }

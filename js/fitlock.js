@@ -108,6 +108,7 @@
       w -= 2; apply(w);
     }
     grid.dataset.fitlock = best.cols + 'x' + best.rows + '@' + Math.round(w);
+    grid.classList.add('fitlock-in');
   }
 
   function fitPackIn(container) {
@@ -150,13 +151,14 @@
       engaged = false; document.body.classList.remove('fitlock');
       panel.style.height = '';
       grid.style.removeProperty('--cardw'); grid.style.maxWidth = '';
+      grid.classList.remove('fitlock-in');
       [stagePack, stageIdle].forEach(function (c) {
         if (!c) return; var p = c.querySelector('.pack');
         if (p) p.style.removeProperty('--pw');
       });
       return;
     }
-    if (engaged) refitBurst();
+    if (engaged) { refitBurst(); setTimeout(function () { if (engaged) grid.classList.add('fitlock-in'); }, 700); }
   }
 
   document.addEventListener('click', function () { if (engaged) refitBurst(); }, true);
@@ -164,7 +166,15 @@
   window.addEventListener('orientationchange', function () { setTimeout(engage, 250); });
   if (window.visualViewport) visualViewport.addEventListener('resize', function () { if (engaged) refitSoon(); });
 
-  var mo = new MutationObserver(function () { engage(); });
+  var mo = new MutationObserver(function (records) {
+    var fresh = false;
+    for (var i = 0; i < records.length; i++) {
+      if (records[i].target === grid) { fresh = true; break; }
+    }
+    if (fresh && engaged) grid.classList.remove('fitlock-in');
+    engage();
+    if (engaged) { refit(); refitSoon(); }  /* sync solve now, settle pass next frame */
+  });
   function watch() {
     if (!els()) { setTimeout(watch, 300); return; }
     mo.observe(view, { attributes: true, attributeFilter: ['class'], subtree: true, childList: true });
