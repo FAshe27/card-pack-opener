@@ -76,35 +76,43 @@
     var ratio = cardRatio();
     var playing = grid.classList.contains('playing-3x3');
     var cap = capFor(box.w, playing);
-    var best = null;
+    /* Width leads: a layout only earns the balanced/orphan tiebreak when
+       it is within 6px of the widest option. (v2 let orphan-count outrank
+       width entirely, so 13- and 14-card packs picked 2 columns — 14 is
+       divisible by 2, 13's orphan is smallest there — and dealt stamps.) */
+    var cands = [];
     for (var cols = 2; cols <= 5; cols++) {
       if (playing && cols !== 3) continue;
       var rows = Math.ceil(n / cols);
       var w = Math.min((box.w - (cols - 1) * gap) / cols, ((box.h - (rows - 1) * gap) / rows) / ratio, cap);
       var orphan = (cols - (n % cols)) % cols;
-      var cand = { w: w, cols: cols, rows: rows, orphan: orphan, balanced: orphan === 0 };
+      cands.push({ w: w, cols: cols, rows: rows, orphan: orphan, balanced: orphan === 0 });
+    }
+    if (!cands.length) return;
+    var maxW = Math.max.apply(null, cands.map(function (c) { return c.w; }));
+    var near = cands.filter(function (c) { return c.w >= maxW - 6; });
+    var best = null;
+    for (var i = 0; i < near.length; i++) {
+      var cand = near[i];
       if (!best) { best = cand; continue; }
-      /* Balanced beats orphaned; then fewest orphans; then widest. */
       if (cand.balanced !== best.balanced) { if (cand.balanced) best = cand; }
       else if (cand.orphan !== best.orphan) { if (cand.orphan < best.orphan) best = cand; }
       else if (cand.w > best.w + 0.5) best = cand;
     }
-    if (!best) return;
     var w = best.w;
     function apply(width) {
       grid.style.setProperty('--cardw', width.toFixed(1) + 'px');
       grid.style.maxWidth = Math.ceil(best.cols * width + (best.cols - 1) * gap) + 'px';
     }
     apply(w);
-    /* Shrink-to-fit guarantee: measure the grid's real rect against the
-       stage's real rect (content, not the flex-clamped container) and
-       shave until both ends are inside. */
-    var sr = stage.getBoundingClientRect();
-    var limitB = sr.bottom - box.padB - (stageControls && !stageControls.classList.contains('hidden') ? stageControls.offsetHeight + 22 : 0);
-    var limitT = sr.top + box.padT;
+    /* Shrink-to-fit guarantee, measured on LAYOUT size (scrollHeight),
+       never getBoundingClientRect: the deal animation translates cards
+       140px down, and a rect measured mid-animation inflates the grid and
+       makes this loop shave cards toward the floor. scrollHeight ignores
+       transforms, so the guarantee holds without chasing the animation. */
+    var allowedH = box.h + 10; /* stageBox.h already holds back 10px headroom */
     for (var i = 0; i < 90 && w > 30; i++) {
-      var gr = grid.getBoundingClientRect();
-      if (gr.bottom <= limitB + 1 && gr.top >= limitT - 1) break;
+      if (Math.max(grid.scrollHeight, grid.offsetHeight) <= allowedH + 1) break;
       w -= 2; apply(w);
     }
     grid.dataset.fitlock = best.cols + 'x' + best.rows + '@' + Math.round(w);
