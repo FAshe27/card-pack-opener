@@ -21,6 +21,21 @@
 
   var view, panel, stage, grid, controls, stageControls, stagePack, stageIdle;
   var engaged = false, rafPending = false;
+  /* v4 (2026-12-27, Android reports from Elliott + Amanda): FitLock
+     re-measured the panel top and stage on every tap, and on Android
+     browsers those measurements move mid-interaction (URL bar
+     show/hide, rubber-band overscroll) — solves chased the noise:
+     cards jumping around, a 2-column stamp layout after the first
+     flip, and no way to scroll out of it. Defences: the panel top is
+     measured ONCE per engage (the page cannot scroll while engaged,
+     so it cannot legitimately move) and only re-measured when the
+     viewport WIDTH changes; panel height uses visualViewport (the
+     truly visible height, URL bar excluded); a solve whose stage
+     width is implausibly small for the window is skipped as a
+     mid-transition sample; and a solve may not shrink cards by more
+     than 30% for the same card count at the same viewport size —
+     the last good layout stands instead. */
+  var panelTop = null, topVW = 0, lastGood = null;
 
   function els() {
     view = $('#view-packs'); panel = $('#view-packs .packs-panel');
@@ -32,9 +47,13 @@
 
   function isActive() { return phone() && view && view.classList.contains('active'); }
 
+  function visH() { return (window.visualViewport && window.visualViewport.height) || window.innerHeight; }
   function sizePanel() {
-    var top = panel.getBoundingClientRect().top;
-    panel.style.height = Math.max(300, Math.round(window.innerHeight - top)) + 'px';
+    if (panelTop === null || window.innerWidth !== topVW) {
+      panelTop = panel.getBoundingClientRect().top;
+      topVW = window.innerWidth;
+    }
+    panel.style.height = Math.max(300, Math.round(visH() - panelTop)) + 'px';
   }
 
   function stageBox() {
@@ -72,6 +91,10 @@
     var cards = grid.querySelectorAll('.card');
     var n = cards.length; if (!n) return;
     var box = stageBox(); if (box.w <= 0 || box.h <= 0) return;
+    /* Mid-transition sample (view switching, browser chrome moving):
+       the stage cannot legitimately be a sliver of the window. Skip
+       and let the settle pass re-solve from a stable layout. */
+    if (box.w < window.innerWidth * 0.55) { refitSoon(); return; }
     var gap = parseFloat(getComputedStyle(grid).columnGap) || 16;
     var ratio = cardRatio();
     var playing = grid.classList.contains('playing-3x3');
@@ -100,6 +123,14 @@
       else if (cand.w > best.w + 0.5) best = cand;
     }
     var w = best.w;
+    /* Same pack, same viewport, wildly smaller answer = bad sample,
+       not a real resize. Keep the last good layout (its --cardw and
+       maxWidth are still on the grid) and just reveal the cards. */
+    if (lastGood && lastGood.n === n && lastGood.vw === window.innerWidth &&
+        lastGood.vh === window.innerHeight && w < lastGood.w * 0.7) {
+      grid.classList.add('fitlock-in');
+      return;
+    }
     function apply(width) {
       grid.style.setProperty('--cardw', width.toFixed(1) + 'px');
       grid.style.maxWidth = Math.ceil(best.cols * width + (best.cols - 1) * gap) + 'px';
@@ -117,6 +148,7 @@
     }
     grid.dataset.fitlock = best.cols + 'x' + best.rows + '@' + Math.round(w);
     grid.classList.add('fitlock-in');
+    lastGood = { n: n, w: w, vw: window.innerWidth, vh: window.innerHeight };
   }
 
   function fitPackIn(container) {
@@ -157,6 +189,7 @@
     if (on && !engaged) { engaged = true; document.body.classList.add('fitlock'); }
     if (!on && engaged) {
       engaged = false; document.body.classList.remove('fitlock');
+      panelTop = null; lastGood = null;
       panel.style.height = '';
       grid.style.removeProperty('--cardw'); grid.style.maxWidth = '';
       grid.classList.remove('fitlock-in');
