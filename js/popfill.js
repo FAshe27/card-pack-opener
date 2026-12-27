@@ -19,14 +19,24 @@
     if (!el) return;
     var S = CPS.appCtx && CPS.appCtx.S;
     if (!S || S.mode !== 'cloud') { el.textContent = '—'; if (p2) p2.textContent = '—'; return; }
+    /* Loading wording (2026-12-27): the bare '…' placeholder read as
+       "zero, forever" and started a "never been pulled" rumor when the
+       query was slow. Say what's happening instead, and escalate at 5s. */
+    el.textContent = 'counting…';
+    if (p2) p2.textContent = 'counting…';
+    var slowTimer = setTimeout(function () {
+      if (el.isConnected) { el.textContent = 'still counting…'; if (p2) p2.textContent = 'still counting…'; }
+    }, 5000);
     try {
       var pop = await CPS.cloud.call('card_population', { p_set: set.id, p_card: card.id });
+      clearTimeout(slowTimer);
       if (el.isConnected) {
         el.textContent = pop.total + ' cop' + (pop.total === 1 ? 'y' : 'ies') +
           (pop.holos ? ' (' + pop.holos + ' holo)' : '');
         if (p2) p2.textContent = pop.pulled ?? '—';
       }
     } catch (e) {
+      clearTimeout(slowTimer);
       if (el.isConnected) { el.textContent = '—'; if (p2) p2.textContent = '—'; }
     }
   }
