@@ -32,7 +32,6 @@
   }
   function myCardSets() {
     return window.CardSets.all().filter(function (set) {
-      if (set.id === 'jumbled') return false;
       var cards = ps(set).cards;
       return Object.keys(cards).some(function (id) { return onHand(cards[id]) > 0; });
     });
@@ -245,7 +244,7 @@
   function showForm() {
     CPS.modalCloseGuard = function () { closeOut(false); return true; };
     var sets = myCardSets();
-    if (!G.setId || !window.CardSets.get(G.setId) || G.setId === 'jumbled') G.setId = sets.length ? sets[0].id : '';
+    if (!G.setId || !window.CardSets.get(G.setId)) G.setId = sets.length ? sets[0].id : '';
     var psets = packSets();
     openModal('<button class="modal-x" data-close aria-label="Close">×</button><div class="gift-modal">' +
       '<h2>🎁 Gift to ' + esc(G.toName) + '</h2>' +
