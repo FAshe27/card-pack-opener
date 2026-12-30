@@ -367,6 +367,11 @@
     list.addEventListener('click', function (e) {
       var sb = e.target.closest ? e.target.closest('[data-ddsort]') : null;
       if (!sb) return;
+      /* stopPropagation matters: the re-render below detaches the clicked
+         button mid-click, so by the time the click bubbles to document the
+         target no longer sits inside #setDDList and the outside-click guard
+         would close the dropdown. */
+      e.stopPropagation();
       ddSort = sb.getAttribute('data-ddsort');
       try { localStorage.setItem('cps_setdd_sort', ddSort); } catch (err) {}
       fillSetSelect();
