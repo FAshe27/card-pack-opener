@@ -169,6 +169,10 @@ body.cloud button#notifBtn { display: inline-flex !important; align-items: cente
 .set-dd-item.has-packs .set-dd-name { color: #ffe08a; font-weight: 700; }
 .set-dd-item.is-current .set-dd-name { color: #aab4ff; }
 .set-dd-count { color: #ffe08a; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.set-dd-sort { position: sticky; top: -6px; z-index: 1; display: flex; gap: 4px; padding: 6px 2px; background: var(--panel); }
+.set-dd-sort-btn { flex: 1; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 4px 6px; font: inherit; font-size: .72rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.set-dd-sort-btn:hover { color: var(--text); border-color: var(--accent); }
+.set-dd-sort-btn.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
 .tabs { display: flex; gap: 4px; margin-left: auto; background: rgba(255,255,255,.04); padding: 4px; border-radius: 13px; overflow-x: auto; scrollbar-width: none; }
 .tab { background: none; border: 0; padding: 8px 14px; border-radius: 10px; color: var(--muted); cursor: pointer; font-weight: 600; white-space: nowrap; }
 .tab:hover { color: var(--text); } .tab.active { background: var(--panel2); color: var(--text); box-shadow: 0 2px 10px rgba(0,0,0,.3); }

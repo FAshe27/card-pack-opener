@@ -314,6 +314,14 @@
     return null;
   }
 
+  /* Set dropdown sort (Franklin, 2026-12-30): 'avail' = today's grouping
+     (Available Packs first, then No packs, A-Z inside each) and the default;
+     'qty' = one list by pack count, most first; 'alpha' = one flat A-Z list.
+     The choice persists per browser. */
+  var DDSORTS = [['avail', 'Availability', 'Sort by Availability'], ['qty', 'Quantity', 'Sort by Quantity'], ['alpha', 'A\u2013Z', 'Sort Alphabetically']];
+  var ddSort = 'avail';
+  try { var _ds = localStorage.getItem('cps_setdd_sort'); if (_ds === 'qty' || _ds === 'alpha' || _ds === 'avail') ddSort = _ds; } catch (e) {}
+
   function fillSetSelect() {
     var sets = window.CardSets.all().slice();
     if (typeof CPS !== 'undefined' && CPS.jumbled && !window.CardSets.get('jumbled')) sets.push(CPS.jumbled.pseudoSet()); /* Jumbled Mess is always listed, packs or not (Franklin) */
@@ -326,12 +334,25 @@
         '<span class="set-dd-name">' + (cur ? '\u2192 ' : '') + esc(s.name) + '</span>' +
         (n > 0 ? '<span class="set-dd-count">\u25CF ' + n + '</span>' : '') + '</button>';
     }
-    var withPacks = sets.filter(function (s) { return packCount(s) > 0; });
-    var without = sets.filter(function (s) { return packCount(s) <= 0; });
-    var html = '';
-    if (withPacks.length) html += '<div class="set-dd-group">Available Packs</div>' + withPacks.map(item).join('');
-    if (without.length) html += '<div class="set-dd-group">No packs</div>' + without.map(item).join('');
-    if (!html) html = sets.map(item).join('');
+    var sortHtml = '<div class="set-dd-sort" role="group" aria-label="Sort sets">' + DDSORTS.map(function (o) {
+      return '<button type="button" class="set-dd-sort-btn' + (ddSort === o[0] ? ' is-active' : '') + '" data-ddsort="' + o[0] + '" title="' + o[2] + '" aria-label="' + o[2] + '">' + o[1] + '</button>';
+    }).join('') + '</div>';
+    var body = '';
+    if (ddSort === 'qty') {
+      body = sets.slice().sort(function (a, b) {
+        var d = packCount(b) - packCount(a);
+        return d !== 0 ? d : (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+      }).map(item).join('');
+    } else if (ddSort === 'alpha') {
+      body = sets.map(item).join('');
+    } else {
+      var withPacks = sets.filter(function (s) { return packCount(s) > 0; });
+      var without = sets.filter(function (s) { return packCount(s) <= 0; });
+      if (withPacks.length) body += '<div class="set-dd-group">Available Packs</div>' + withPacks.map(item).join('');
+      if (without.length) body += '<div class="set-dd-group">No packs</div>' + without.map(item).join('');
+      if (!body) body = sets.map(item).join('');
+    }
+    var html = sortHtml + body;
     var list = $('#setDDList'); if (list) list.innerHTML = html;
     prefetchSetDD();
     var lbl = $('#setDDLabel');
@@ -343,6 +364,14 @@
 
   function prefetchSetDD() {
     var list = $('#setDDList'); if (!list || list._pf) return; list._pf = 1;
+    list.addEventListener('click', function (e) {
+      var sb = e.target.closest ? e.target.closest('[data-ddsort]') : null;
+      if (!sb) return;
+      ddSort = sb.getAttribute('data-ddsort');
+      try { localStorage.setItem('cps_setdd_sort', ddSort); } catch (err) {}
+      fillSetSelect();
+      list.scrollTop = 0;
+    });
     list.addEventListener('mouseover', function (e) {
       var b = e.target.closest ? e.target.closest('[data-set-id]') : null;
       if (b && window.CardSets.load) window.CardSets.load(b.getAttribute('data-set-id'));
