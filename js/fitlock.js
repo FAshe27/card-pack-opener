@@ -160,9 +160,25 @@
     if (!pack.dataset.fitPw0) pack.dataset.fitPw0 = cur;
     var natural = parseFloat(pack.dataset.fitPw0);
     var pw = natural;
-    /* pack height = pw * 8/5; the rest of the container (hint etc.) is
-       whatever height remains after the pack itself. */
-    var rest = Math.max(0, container.offsetHeight - cur * 1.6);
+    /* pack height = pw * 8/5; the rest of the container is the hint /
+       idle message etc. Measure those elements directly: the container's
+       own offsetHeight is flex-clamped to the stage, so it reports
+       "fits" even while the hint is being clipped off the bottom
+       (Franklin's recording, 2026-12-30: tear-hint half-cut by the
+       control strip on the staged pack). */
+    var rest = 14; /* stage row gap + breathing room */
+    var wrap = pack.parentElement;
+    var kids = container.children;
+    for (var i = 0; i < kids.length; i++) {
+      var k = kids[i];
+      if (k === wrap) continue;
+      var ks = getComputedStyle(k);
+      rest += k.offsetHeight + (parseFloat(ks.marginTop) || 0) + (parseFloat(ks.marginBottom) || 0);
+    }
+    if (wrap) {
+      var ws = getComputedStyle(wrap);
+      rest += (parseFloat(ws.marginTop) || 0) + (parseFloat(ws.marginBottom) || 0);
+    }
     var maxPw = (availH - rest) / 1.6;
     if (maxPw > 0) pw = Math.min(natural, maxPw);
     pw = Math.max(90, pw);

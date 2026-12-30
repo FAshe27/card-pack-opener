@@ -78,6 +78,14 @@
       if (!wrap.children.length && wrap.parentNode) wrap.remove();
     }, ms || 2200);
   }
+  function clearBanners() {
+    /* Stage resets (Done, set change) call this so a slip/hero banner
+       never lingers over the next pack — banners are fixed overlays on
+       their own timers and knew nothing about stage state. Pending
+       removal timers no-op safely once the wrapper is gone. */
+    var w = document.querySelector('.fx-banners');
+    if (w) w.remove();
+  }
   function center(el) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
-  CPS.fx = { burst: burst, confetti: confetti, flash: flash, banner: banner, center: center };
+  CPS.fx = { burst: burst, confetti: confetti, flash: flash, banner: banner, center: center, clearBanners: clearBanners };
 })(window.CPS);

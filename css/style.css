@@ -1189,6 +1189,17 @@ body.modal-open { overflow: hidden; }
 @keyframes slitGlow { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes pulse { 50% { opacity: .45; } }
 @keyframes deal { from { opacity: 0; transform: translateY(140px) scale(.4) rotate(-12deg); } }
+/* Phone deal (2026-12-30): the desktop deal starts cards at scale(.4)
+   dropped 140px with a bouncy overshoot — inside the phone's fixed
+   no-scroll stage that reads as a stamp-sized cluster that then bounces
+   out over the stage top before settling (Franklin's recording). Phone
+   cards deal from closer in: less travel, less shrink, less rotation,
+   so the whole deal stays inside the stage. Desktop is untouched. */
+@keyframes dealPhone { from { opacity: 0; transform: translateY(52px) scale(.74) rotate(-5deg); } }
+@media (max-width: 900px) {
+  .card.deal { animation-name: dealPhone; }
+  .card.deal.variant { animation-name: dealPhone, variant-spin; }
+}
 @keyframes holo { 0%, 100% { background-position: 0 0, 0% 50%; } 50% { background-position: 0 0, 100% 50%; } }
 @keyframes twinkle { 50% { opacity: .15; } }
 @keyframes glowPulse { 50% { box-shadow: 0 0 18px 2px var(--gc); } }

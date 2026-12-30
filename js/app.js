@@ -504,6 +504,7 @@
 
   function resetStage() {
     S.opening = null;
+    if (fx.clearBanners) fx.clearBanners();
     var set = S.set, st = ps();
     $('#stageIdle').innerHTML = '<div class="idle-pack' + (st.packs ? ' clickable' : ' empty') + '" role="button" tabindex="0" title="' +
         (st.packs ? 'Click to open and tear a pack' : 'No packs left') + '">' + CPS.cards.pack(set, 'float') + (st.packs ? '<span class="inv-badge stage-badge">' + st.packs + '</span>' : '') + '</div>' +
