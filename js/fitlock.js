@@ -62,6 +62,13 @@
     var padL = parseFloat(st.paddingLeft) || 0, padR = parseFloat(st.paddingRight) || 0;
     var scH = 0;
     if (stageControls && !stageControls.classList.contains('hidden')) scH = stageControls.offsetHeight + 22; /* gap */
+    /* Android first-solve transient (Elliott, 2026-12-31): the solve that
+       runs the instant a reveal is built can catch the controls block
+       still toggled off, budget the whole stage for cards, and deal a
+       grid that clips the summary + Reveal All off the bottom — any tap
+       re-solved correctly. If the grid is up, the controls WILL be
+       shown, so reserve their measured estimate either way. */
+    else if (stageControls && grid && !grid.classList.contains('hidden') && grid.querySelector('.card')) scH = 98;
     return {
       w: stage.clientWidth - padL - padR,
       h: stage.clientHeight - padT - padB - scH - 10, /* 10: NEW-badge overhang headroom */
@@ -87,7 +94,7 @@
     return Math.max(108, Math.min(184, (gridW - 64) / 5));
   }
 
-  function solve() {
+  function solve(revealOk) {
     var cards = grid.querySelectorAll('.card');
     var n = cards.length; if (!n) return;
     var box = stageBox(); if (box.w <= 0 || box.h <= 0) return;
@@ -128,7 +135,7 @@
        maxWidth are still on the grid) and just reveal the cards. */
     if (lastGood && lastGood.n === n && lastGood.vw === window.innerWidth &&
         lastGood.vh === window.innerHeight && w < lastGood.w * 0.7) {
-      grid.classList.add('fitlock-in');
+      if (revealOk) grid.classList.add('fitlock-in');
       return;
     }
     function apply(width) {
@@ -147,7 +154,14 @@
       w -= 2; apply(w);
     }
     grid.dataset.fitlock = best.cols + 'x' + best.rows + '@' + Math.round(w);
-    grid.classList.add('fitlock-in');
+    /* Reveal only on a SETTLE solve (double-rAF / burst pass), never on
+       the mutation-microtask solve: on Android the first measurement of
+       a fresh reveal is taken mid-transient (viewport and controls
+       heights still moving) and deals cards too big — clipped top row,
+       controls pushed off the stage — until any tap re-solves. The
+       deal animation runs ~550ms+, so holding the grid the extra
+       couple of frames costs nothing. */
+    if (revealOk) grid.classList.add('fitlock-in');
     lastGood = { n: n, w: w, vw: window.innerWidth, vh: window.innerHeight };
   }
 
@@ -185,19 +199,19 @@
     if (Math.abs(pw - cur) > 0.6) pack.style.setProperty('--pw', pw.toFixed(1) + 'px');
   }
 
-  function refit() {
+  function refit(revealOk) {
     if (!engaged) return;
     sizePanel();
-    if (grid && !grid.classList.contains('hidden') && grid.querySelector('.card')) solve();
+    if (grid && !grid.classList.contains('hidden') && grid.querySelector('.card')) solve(revealOk);
     else { fitPackIn(stagePack); fitPackIn(stageIdle); }
   }
   function refitSoon() {
     if (rafPending) return; rafPending = true;
     requestAnimationFrame(function () {
-      requestAnimationFrame(function () { rafPending = false; refit(); });
+      requestAnimationFrame(function () { rafPending = false; refit(true); });
     });
   }
-  function refitBurst() { refitSoon(); setTimeout(refit, 450); setTimeout(refit, 1100); }
+  function refitBurst() { refitSoon(); setTimeout(function () { refit(true); }, 450); setTimeout(function () { refit(true); }, 1100); }
 
   function engage() {
     if (!els()) return;
@@ -230,7 +244,7 @@
     }
     if (fresh && engaged) grid.classList.remove('fitlock-in');
     engage();
-    if (engaged) { refit(); refitSoon(); }  /* sync solve now, settle pass next frame */
+    if (engaged) { refit(false); refitSoon(); }  /* provisional solve now (grid stays hidden), settle pass reveals it */
   });
   function watch() {
     if (!els()) { setTimeout(watch, 300); return; }
