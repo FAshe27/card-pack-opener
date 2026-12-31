@@ -132,5 +132,6 @@ CardSets.manifest = [
    'quarters.js',
    'farmers-market.js',
    'gameboy.js',
-   'ps2.js'
+   'ps2.js',
+   'world-languages.js'
 ];

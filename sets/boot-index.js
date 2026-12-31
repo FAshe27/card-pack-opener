@@ -91,7 +91,8 @@ window.CardSets.bootIndex = {
   "quarters",
   "farmers-market",
   "gameboy",
-  "ps2"
+  "ps2",
+  "world-languages"
  ],
  "sets": {
   "birdwatching": {
@@ -1367,6 +1368,20 @@ window.CardSets.bootIndex = {
    "primary": "#0072ce",
    "secondary": "#1a1a2e",
    "total": 500
+  },
+  "world-languages": {
+   "files": [
+    "world-languages.js"
+   ],
+   "name": "World Languages",
+   "code": "LANG",
+   "emblem": "🌐",
+   "packName": "World Languages Pack",
+   "skin": "world-languages",
+   "css": "world-languages",
+   "primary": "#0f766e",
+   "secondary": "#123332",
+   "total": 100
   }
  }
 };

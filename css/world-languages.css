@@ -1,0 +1,61 @@
+/* World Languages set: 100 cards, the Ethnologue top 100 languages by total
+   speakers (class pack-skin-world-languages, data-set="world-languages").
+   Cards use the STANDARD chrome (name row, subtitle/rarity row, details box):
+   each card's art is a baked typographic image — the language's hello in its
+   native script with the romanisation underneath — in
+   assets/sets/world-languages/images/, drawn on a cream phrasebook page with
+   a teal frame line (artFit cover, panel #f3ead2). The art's own baked frame
+   sits inside the site's .cf-art frame; section 2 tints that frame to match.
+   STAGED — not pushed. */
+
+/* ---------- 1. Pack skin "world-languages": PLACEHOLDER pure-CSS skin ----------
+   An atlas wrapper: deep teal-green pack body with faint meridian arcs
+   (a globe's longitude lines) over it, and a cream phrasebook-page pack top.
+   A stand-in until Franklin's own baked pack art replaces it; scoped only
+   to this set. */
+.pack-skin-world-languages .pack-top {
+  background:
+    linear-gradient(115deg, transparent 30%, rgba(255,252,235,.22) 46%, transparent 72%),
+    repeating-linear-gradient(90deg, #f3ead2 0 26px, #0f766e 26px 52px);
+  background-size: 100% 100%, 100% 100%;
+}
+.pack-skin-world-languages .pack-body {
+  background:
+    radial-gradient(ellipse 26% 90% at 50% 50%, transparent 96%, rgba(243,234,210,.20) 98%, transparent),
+    radial-gradient(ellipse 52% 96% at 50% 50%, transparent 96%, rgba(243,234,210,.14) 98%, transparent),
+    radial-gradient(ellipse 80% 26% at 50% 112%, rgba(45,212,191,.28), transparent 70%),
+    radial-gradient(ellipse 90% 30% at 50% -10%, rgba(255,255,255,.12), transparent 70%),
+    linear-gradient(180deg, #0d5c55 0%, #0f766e 55%, #0a3f3a 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+.pack-skin-world-languages .pack-body::before {
+  background: radial-gradient(ellipse 85% 36% at 50% -8%, rgba(255,248,220,.16), transparent 70%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 62%); mask-image: linear-gradient(180deg, #000 0%, transparent 62%);
+}
+.pack-skin-world-languages .crimp { background: repeating-linear-gradient(100deg, rgba(8,47,43,.68) 0 4px, rgba(45,150,140,.55) 4px 6px, rgba(243,234,210,.45) 6px 9px); }
+.pack-skin-world-languages .crimp.bottom { background: repeating-linear-gradient(100deg, rgba(6,38,34,.72) 0 4px, rgba(30,120,112,.5) 4px 6px, rgba(243,234,210,.18) 6px 9px); }
+.pack-skin-world-languages .pack-top::after { border-bottom-color: rgba(15,118,110,.85); }
+.pack-skin-world-languages .pack-code { color: #123332; opacity: .95; text-shadow: 0 1px 0 rgba(255,252,235,.65), 0 0 12px rgba(243,234,210,.5); }
+.pack-skin-world-languages .pack-emblem {
+  background: radial-gradient(circle at 50% 38%, #ccfbf1 0%, #2dd4bf 58%, #0f766e 100%);
+  box-shadow: inset 0 0 0 2px rgba(18,51,50,.45), inset 0 -8px 14px rgba(6,40,36,.45), 0 2px 8px rgba(0,30,26,.4), 0 0 22px rgba(45,212,191,.35);
+}
+.pack-skin-world-languages .pack-name { color: #ffffff; text-shadow: 0 0 14px rgba(45,212,191,.85), 0 2px 8px rgba(0,0,0,.65); }
+.pack-skin-world-languages .pack-sub { color: #99e5da; }
+
+/* ---------- 2. Card art frame (scoped to this set's cards) ---------- */
+.card[data-set="world-languages"] .cf-art {
+  border-color: rgba(15,118,110,.55);
+  box-shadow: inset 0 0 18px rgba(18,51,50,.18);
+}
+
+/* ---------- 3. Card back (placeholder, CSS-only, in-frame) ----------
+   Cream phrasebook page with a teal meridian ring, inside the site frame
+   (the standing in-frame default) — no baked art file. */
+.card[data-set="world-languages"] .cb {
+  background:
+    radial-gradient(circle 120px at 50% 42%, transparent 96%, rgba(15,118,110,.35) 98%, transparent),
+    radial-gradient(ellipse 60px 120px at 50% 42%, transparent 96%, rgba(15,118,110,.25) 98%, transparent),
+    linear-gradient(160deg, #f7efdb 0%, #efe3c8 55%, #e3d3ac 100%);
+}
